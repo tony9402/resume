@@ -159,7 +159,8 @@ cases:
         text: 정답과 응답의 의미가 일치하는지 모델이 판정했습니다. 제안 기법과 최고 비교군의 격차가 가장 큰 평가셋은 StrategyQA(84%와 77%)였고, 가장 작은 평가셋은 KoSQuAD(71%와 69%)였습니다.
     outcome: 질의응답 성공률이 평가셋별 최고 비교군보다 2~7%p 높았습니다. 제1저자로 HCLT 2025에서 구두 발표하고 후속 특허 출원에 발명자로 참여했습니다.
     paper: 가이던스 기반 이중 에이전트 프레임워크를 통한 실시간 검색 성능 향상
-    link: https://sites.google.com/view/hclt-2025
+    link: https://koreascience.kr/article/CFKO202533657641474.page
+    table_link: "https://koreascience.kr/article/CFKO202533657641474.pdf#page=6"
 
   - tag: RETRIEVER TRAINING
     year: "2024"
@@ -182,6 +183,7 @@ cases:
         text: 일반상식 점수는 학습 전보다 1.07%p 낮았고, LoRA가 기존 성능을 가장 잘 유지했습니다. 뉴스에서는 제안 기법이 가장 높았습니다. 배치 크기는 제안 기법이 2, 비교군이 64였습니다.
     outcome: 일반 추가 학습 대비 Recall@5가 일반상식에서 1.50%p, 뉴스에서 1.18%p 높았습니다. 제1저자로 구두 발표했고, 후속 특허 출원에 발명자로 참여했습니다.
     paper: 지속학습을 위한 하드 네거티브 샘플링 기반 검색 모델 향상 기법
-    link: https://sites.google.com/view/hclt2024
+    link: https://koreascience.kr/article/CFKO202404272002415.page
+    table_link: "https://koreascience.kr/article/CFKO202404272002415.pdf#page=5"
     patent: 10-2024-0171095
     patent_link: https://doi.org/10.8080/1020240171095

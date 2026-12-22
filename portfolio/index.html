@@ -106,7 +106,8 @@ layout: null
         <div class="outcome"><b>결과</b><p>{{ project.outcome | escape }}</p></div>
         {% if project.paper %}
           <div class="source">
-            <a href="{{ project.link }}">HCLT {{ project.year }}</a> &nbsp; 「{{ project.paper | escape }}」 · 표 2
+            HCLT {{ project.year }} · <a href="{{ project.link | escape }}">{{ project.paper | escape }}</a>
+            · <a href="{{ project.table_link | escape }}">표 2 (PDF)</a>
             {% if project.patent %}
               <br><a href="{{ project.patent_link }}">특허 출원 {{ project.patent }}</a> · 출원인 ㈜와이즈넛
             {% endif %}
