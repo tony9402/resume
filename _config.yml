@@ -78,14 +78,13 @@ content:
           - 기존 벡터 검색 엔진에 이미지 색인 기능을 추가하고 임베딩 모델을 연동했습니다. 텍스트 질의로 이미지를 검색하는 과정을 검증하고 **멀티모달 검색** 기능을 제품에 반영했습니다.
           - **검색 결과 중복 제거** 시 각 노드가 요청 페이지에 필요한 대표 문서만 보내도록 바꿔 전송량과 병합 비용을 줄였습니다. 그룹 집계와 거리 필터 연산도 최적화했습니다.
           - 직접 구축한 Prometheus·Grafana 모니터링 시스템으로 반복 색인 중 열린 파일 수가 늘어나는 현상을 발견했습니다. 조사 과정에서 **파일 매핑 누적**을 재현하고 매핑 해제 방식과 색인 건수 조회 로직을 수정했습니다.
-          - vLLM·SGLang·TensorRT-LLM의 처리량과 첫 토큰 지연시간을 비교해 vLLM을 권고했습니다. 단일 GPU에서 추론을 검증하고 서빙 설정을 다른 팀에 공유했습니다.
 
           **이슈 처리 자동화 · 2026**
 
           - 사내 이슈 처리 도구 개발을 주도했습니다. 공통 플랫폼을 구현하고 제품별 플러그인 구조를 설계한 뒤 동료가 작성한 세부 로직을 개선했습니다.
           - 검색엔진 제품의 이슈 수집·분류부터 코드 수정, 빌드와 테스트까지 자동화했습니다. 담당자는 변경 사항과 검증 결과를 검토한 뒤 직접 병합 요청(MR)을 등록합니다.
 
-          **검색 모델·LLM 연구 · NLP팀(2025.07 지능혁신팀으로 개칭) · 2024.04 – 2025.12**
+          **검색 모델·LLM 연구 · NLP 팀 · 2024.04 – 2025.12**
 
           - **Open Weight Model**을 학습하고 KMMLU로 한국어 질의응답 성능을 평가한 뒤 모델을 배포했습니다.
           - 질의 기반 문서 검색(Query to Document)과 유사 문서 검색(Document to Document)의 Retriever 학습·평가 파이프라인을 모두 개발했습니다. In-Batch Negative Sampling을 위한 데이터 로더를 구현했습니다.
@@ -281,8 +280,7 @@ content:
       - **Bixby Capsule Challenge** · 시즌 2 [딴데가자](https://github.com/BixbyCrew/Bixby_Capsule_DDGaja#award) 4위(동상), 시즌 1 [버스타자](https://github.com/BixbyCrew/Bixby_Capsule_BusTaja#award) 7위(입선·심사위원 특별 언급) (2019)
       - **숭실대학교 IT미래인재릴레이장학금** · [2019학년도 2학기](https://sw.ssu.ac.kr/bbs/board.php?bo_table=notice&wr_id=954)와 [2020학년도 1학기](https://sw.ssu.ac.kr/bbs/board.php?bo_table=notice&wr_id=1047) 연속 선발 및 수령
 
-      <details markdown="1">
-      <summary>기타 수상 및 대회 기록</summary>
+      #### 기타 수상 및 대회 기록
 
       - **2019년·2021년** ICPC 국내 예선에서 두 차례 모두 숭실대학교 참가팀 중 2위
       - **2020** 숭실대학교 IT대학 알고리즘 대회 전체 3위
@@ -295,8 +293,6 @@ content:
       - **2019** SCCC Hello! Spring Contest 전체 7위
       - **2018** 지능형 SoC 로봇워 · SoC 태권로봇 부문 3위(은상)
       - **2017** 숭실대학교 캡스톤 경진대회 우수상
-
-      </details>
 
 # Footer
 footer_show_references: false

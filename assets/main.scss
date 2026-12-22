@@ -63,10 +63,10 @@ ul.icons .resume-actions a.portfolio-link {
   p, ul { text-align: left; }
   ul { padding-left: 1.4em; }
   li + li { margin-top: 0.35em; }
-  summary {
-    display: list-item;
-    cursor: pointer;
-    font-size: 1.6rem;
+  .text-container h4 {
+    margin: 1em 0 .45em;
+    font-weight: 500;
+    break-after: avoid;
   }
 }
 
@@ -142,5 +142,5 @@ ul.icons .resume-actions a.portfolio-link {
   }
   .layout .details { margin-bottom: 3pt; }
   .layout .details, .layout .content { float: none; display: block; }
-  .page-content details:not([open]), .footer-container { display: none; }
+  .footer-container { display: none; }
 }
