@@ -1,0 +1,14 @@
+<div class="flow">
+  <div class="node n1">이미지<small>색인 시점</small></div>
+  <span class="arrow" aria-hidden="true">→</span>
+  <div class="node n2">이미지 전처리<small>변환 실패 집계</small></div>
+  <span class="arrow" aria-hidden="true">→</span>
+  <div class="node n3">이미지 벡터<small>색인에 저장</small></div>
+  <span class="arrow branch" aria-hidden="true">→</span>
+  <div class="node n7 hit end">벡터 검색<small>관련 이미지 반환</small></div>
+  <div class="node n4">텍스트<small>검색 시점</small></div>
+  <span class="arrow" aria-hidden="true">→</span>
+  <div class="node n5">질의 임베딩<small>모델 서버 연동</small></div>
+  <span class="arrow" aria-hidden="true">→</span>
+  <div class="node n6">질의 벡터<small>검색 요청</small></div>
+</div>

@@ -3,18 +3,23 @@
 <!-- repository-guide:start -->
 ## 저장소 안내
 
-tony9402의 이력서 사이트 소스입니다. Jekyll 기반의 `modern-resume-theme`를 사용하며, 이력서 내용과 화면 구성을 이 저장소에서 관리합니다.
+tony9402의 [이력서](https://tony9402.github.io/resume/)와 [포트폴리오](https://tony9402.github.io/resume/portfolio/)를 관리하는 Jekyll 저장소입니다. `modern-resume-theme`를 기반으로 합니다.
 
 | 경로 | 내용 |
 | --- | --- |
 | [_config.yml](_config.yml) | 이력서 내용과 사이트 설정 |
+| [_data/portfolio.yml](_data/portfolio.yml) | 포트폴리오 원고와 목차 |
+| [portfolio/](portfolio/) | 포트폴리오 페이지 |
+| [output/pdf/](output/pdf/) | 이력서, 포트폴리오, 통합 PDF |
 | [index.md](index.md) | 사이트의 메인 페이지 |
 | [_layouts/](_layouts/) | 페이지 레이아웃 |
 | [_includes/](_includes/) | 화면 구성 요소 |
 | [assets/](assets/) | 스타일과 클라이언트 스크립트 |
 | [LICENSE](LICENSE) | 원본 테마의 라이선스 |
 
-이력서 내용은 `_config.yml`을 먼저 확인하세요. `_site/`에는 빌드 결과가 들어 있으므로 원본 설정과 템플릿을 수정한 뒤 다시 빌드합니다. 아래에는 원본 테마의 설치·사용 문서를 유지합니다.
+원고를 수정한 뒤 `bundle exec jekyll build`로 웹페이지와 PDF 3개를 생성합니다. [로컬 빌드 안내](#running-locally)에 설치 방법과 미리보기 명령이 있습니다.
+
+GitHub Pages는 `main` 브랜치 루트에서 사이트를 빌드합니다. 원고와 템플릿, 빌드 스크립트, `output/pdf/`의 공개용 PDF 3개를 함께 커밋합니다. `_site/`, 로컬 환경 설정, 분석 자료와 증빙 원본은 제외합니다.
 
 목적과 구현 범위, 구성 분석은 [Explain.md](Explain.md)를 참고하세요.
 
@@ -142,17 +147,49 @@ Add any css changes or additions you want to make here after the line `@import '
 
 ## Running locally
 
-Before you start make sure you have *Ruby* and the gems for *Jekyll* installed locally. You can find out how to do that [here](https://jekyllrb.com/docs/installation/).
+From the repository root, install the Ruby dependencies and the PDF tools once.
+The Jekyll plugin uses `.venv/bin/python3` when present and otherwise runs
+`python3` from your current environment.
 
-1. Clone your resume repository locally *(if you haven't already)*
-2. `cd [your-repository-name]`
-3. `bundle install`
-4. `bundle exec jekyll serve`
-5. Open your browser to `http://localhost:4000`
+```sh
+bundle config set --local path vendor/bundle
+bundle install
+python3 -m venv .venv
+.venv/bin/python3 -m pip install 'playwright>=1.42' 'pypdf>=6,<7'
+.venv/bin/python3 -m playwright install chromium
+```
 
-Any changes you make will automatically build and you will be able to see these by refreshing your browser.
+Run `bundle exec jekyll serve` and open [the resume](http://127.0.0.1:4000/resume/).
+Select **포트폴리오** to read [the portfolio](http://127.0.0.1:4000/resume/portfolio/).
+Both pages offer an individual PDF and a **통합 PDF** download. The combined
+file starts with the resume, followed by the portfolio. It keeps the original
+page numbers for each section. The two cover links jump between sections
+inside the file, so they also work offline.
 
-*Note: You will need to re-run `bundle exec jekyll serve` to see changes made in `_config.yml`.*
+Edit the resume in `_config.yml` and the portfolio in `_data/portfolio.yml`.
+Portfolio diagrams live in `_includes/portfolio/`. Each case should fit on one
+A4 page. Saving content rebuilds both pages and all three PDFs. Wait for the rebuild to
+finish, then refresh the browser. Restart the server after changing build
+settings, plugins or the base URL.
+
+For a one-time build, run `bundle exec jekyll build`. The local post-write hook
+uses Chromium to render both pages and pypdf to merge them. It saves the
+following files in both the project root and the Jekyll destination.
+
+- `output/pdf/minsang-kim-resume.pdf`
+- `output/pdf/minsang-kim-portfolio.pdf`
+- `output/pdf/minsang-kim-combined.pdf`
+
+In the individual files, the **포트폴리오** link on the resume opens the web
+portfolio. The **이력서 보기** link on the portfolio cover opens the web resume.
+During `jekyll serve`, individual PDFs from the preview link to the running
+server. For sharing, use the copies in the project's `output/pdf/` directory.
+They link to the public site configured in `_config.yml` and require the
+corresponding pages to be deployed there. A normal `jekyll build` uses
+public links in both locations.
+
+A build with `--safe` only copies the last generated PDFs. Run a normal local
+build first if the host disables plugins.
 
 ----
 
@@ -167,19 +204,7 @@ This project is intended to be a safe, welcoming space for collaboration, and co
 
 ### Locally
 
-Before you start make sure you have *Ruby* and the gems for *Jekyll* installed locally. You can find out how to do that [here](https://jekyllrb.com/docs/installation/).
-
-*Note: You will need version `1.15.2` of bundler, as this is the only version that Heroku supports.*
-
-1. Fork and or clone this repository locally
-2. `cd modern-resume-theme`
-3. `bundle install`
-4. `bundle exec jekyll serve`
-5. Open your browser to `http://localhost:4000`
-
-Any changes you make will automatically build and you will be able to see these by refreshing your browser. To find out more about *Jekyll* take a look [here](https://jekyllrb.com/docs/usage/).
-
-***Note:** You will need to re-run `bundle exec jekyll serve` to see changes made in `_config.yml`.*
+Follow [Running locally](#running-locally) to preview changes and regenerate all three PDFs.
 
 ### Docker
 

@@ -3,3 +3,144 @@
 ---
 
 @import 'modern-resume-theme';
+
+.resume-profiles { display: none; }
+
+ul.icons li.resume-actions {
+  display: inline-flex;
+  align-items: center;
+  vertical-align: middle;
+  gap: 0.8rem;
+}
+
+ul.icons .resume-actions a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  vertical-align: middle;
+  gap: 0.45em;
+  width: auto;
+  height: 44px;
+  padding: 0 1em;
+  border: 1.5px solid currentColor;
+  border-radius: 24px;
+  color: inherit;
+  font-size: 1.45rem;
+  font-weight: 500;
+  line-height: 1;
+  white-space: nowrap;
+  text-decoration: none;
+  transition: none;
+
+  &:hover { background: #333; color: white; border-color: #333; }
+  &:focus-visible { outline: 3px solid #5285c7; outline-offset: 3px; }
+}
+
+ul.icons .resume-actions a.portfolio-link {
+  color: white;
+  background: #12383b;
+  border-color: #12383b;
+  &:hover { background: #006f63; border-color: #006f63; }
+}
+
+.dark ul.icons .resume-actions a.portfolio-link {
+  color: #102e32;
+  background: #d5ef73;
+  border-color: #d5ef73;
+  &:hover { background: #efffb6; border-color: #efffb6; }
+}
+
+.dark ul.icons .pdf-actions a:hover {
+  background: #e6e6e6;
+  color: #222;
+  border-color: #e6e6e6;
+}
+
+.page-content {
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+
+  p, ul { text-align: left; }
+  ul { padding-left: 1.4em; }
+  li + li { margin-top: 0.35em; }
+  summary {
+    display: list-item;
+    cursor: pointer;
+    font-size: 1.6rem;
+  }
+}
+
+@media screen {
+  .profile-img { width: 150px; height: 150px; }
+  .layout .details { margin-bottom: 0.7rem; }
+  .layout .details .link { font-style: normal; font-weight: 400; color: #366ba8; }
+  .dark .page-content a { color: #91bdf1; }
+  .text-container h3 { margin-bottom: 2rem; }
+}
+
+@media screen and (max-width: 767px) {
+  .header-container { margin-top: 2rem; }
+  .profile-img { width: 110px; height: 110px; }
+  .page-content h3 { font-size: 2.4rem; margin-bottom: 1.8rem; }
+  .page-content h4 { font-size: 2rem; }
+  .page-content .layout { margin-top: 1.8rem; }
+}
+
+@media screen and (min-width: 768px) and (max-width: 991px) {
+  ul.icons .resume-actions a { padding: 0 .6em; font-size: 1.35rem; }
+}
+
+@media screen and (max-width: 549px) {
+  ul.icons li.pdf-actions {
+    display: flex;
+    justify-content: center;
+    padding: 0;
+    margin-top: 1.2rem;
+  }
+}
+
+@media print {
+  .resume-profiles { display: block; }
+  .resume-profiles a + a { margin-left: 8pt; }
+  .resume-profiles a, .page-content a {
+    color: #28547a !important;
+    font-style: normal;
+    text-decoration: none;
+  }
+  .resume-profiles .portfolio-print {
+    color: #006f63 !important;
+    font-weight: 700;
+    text-decoration: underline;
+    text-underline-offset: 2pt;
+  }
+  .container { margin-top: 10pt; }
+  .header-container { margin-top: 0; }
+  .header-left, .header-right { width: 50%; }
+  h1 { font-size: 21pt; }
+  h2 { font-size: 12pt; }
+  .page-content h3 {
+    text-align: left;
+    color: #244561 !important;
+    border-bottom: 1pt solid #8ea6b9;
+    font-size: 15pt;
+    font-weight: 500;
+    padding-bottom: 3pt;
+    margin-bottom: 6pt;
+    break-after: avoid;
+  }
+  .page-content h4 { font-size: 12pt; text-wrap: balance; }
+  p, ul, .layout .details p, .layout .details .link, .header-right p {
+    font-size: 10pt;
+    line-height: 1.48;
+  }
+  .page-content p, .page-content ul { margin-bottom: 3pt; }
+  .page-content .list-container, .page-content .text-container { break-inside: avoid; }
+  .page-content .layout {
+    display: block;
+    margin-top: 9pt;
+    break-inside: avoid;
+  }
+  .layout .details { margin-bottom: 3pt; }
+  .layout .details, .layout .content { float: none; display: block; }
+  .page-content details:not([open]), .footer-container { display: none; }
+}

@@ -3,6 +3,23 @@
 
 .sass-cache/
 vendor/
+/.bundle/
+/_site/
+/tmp/
+
+# Local research and supporting documents
+/analysis/
+/Resume-Analysis/
+/Resume-Portfolio/
+/images/awards/
+
+# GitHub Pages serves these downloads from the repository root.
+/output/*
+!/output/pdf/
+/output/pdf/*
+!/output/pdf/minsang-kim-resume.pdf
+!/output/pdf/minsang-kim-portfolio.pdf
+!/output/pdf/minsang-kim-combined.pdf
 
 ### C++ ###
 # Prerequisites
@@ -217,6 +234,12 @@ downloads/
 eggs/
 .eggs/
 lib/
+# Required by modern-resume-theme.gemspec
+!/lib/
+/lib/*
+!/lib/modern-resume-theme/
+/lib/modern-resume-theme/*
+!/lib/modern-resume-theme/version.rb
 lib64/
 parts/
 sdist/
