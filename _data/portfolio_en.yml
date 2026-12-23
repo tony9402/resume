@@ -1,0 +1,234 @@
+title: Search and AI Engineering Portfolio
+heading: From retrieval research
+emphasis: to production search
+byline: Wisenut · Search and AI R&D
+intro: |
+  At Wisenut, I added text-to-image search to a vector search engine and traced a buildup of file mappings during indexing. These eight projects show how I tested changes to the engine and the models behind it.
+highlights:
+  - label: HCLT papers presented as first author
+    value: 2
+  - label: Patent applications naming me as an inventor
+    value: 3
+  - label: Software registrations by Wisenut
+    value: 2
+  - label: Certification tests supported
+    value: 5
+
+# Match the figure keys in portfolio.yml. Both editions share dates, sources and case numbers.
+cases:
+  multimodal:
+    short: Finding images with text queries
+    result: Shipped to customers
+    title: |-
+      How a text query finds
+      a matching image
+    lead: A user types “a person holding a yellow umbrella.” To find images of that scene, the search engine needs a way to compare a sentence with a picture.
+    scope: Image field design · Embedding service integration · Search implementation · Testing and QA
+    diagram: Where image indexing and text search meet
+    caption: The engine stores image vectors at indexing time. At query time, it only needs to convert the user’s text into a vector.
+    sections:
+      - heading: Reusing vector search
+        text: The engine could already compare document vectors. I designed an image field that used the same search path, then added image preprocessing and calls to an embedding service to the indexing pipeline.
+      - heading: Tracking missing images
+        text: If image conversion failed, the document never reached the candidate set. I counted failures during preprocessing so we could distinguish gaps in the index from errors in retrieval.
+      - heading: Shipping the feature
+        text: I tested the full path from indexing images to returning results for text queries and addressed issues raised by QA. A teammate integrated my changes into the shared product branch.
+    outcome: We released the search engine with text-to-image search and delivered that version to customers.
+
+  mapping:
+    short: Tracing file mappings across indexing runs
+    result: Patched and verified
+    title: |-
+      Why file mappings outlived
+      the indexing jobs that created them
+    lead: A dashboard I built showed the open file count rising with each indexing run. I traced which resources the engine still held after each job finished.
+    scope: Prometheus and Grafana monitoring · Reproduction · Patching · Verification
+    diagram: When the engine can release a file mapping
+    caption: A search can still need the old index segments. Temporary mappings used for indexing and document counts can be released as soon as each task finishes.
+    sections:
+      - heading: Separating the signals
+        text: I tracked system file handles, process file descriptors (FDs) and file mappings separately. Repeated indexing reproduced the problem. The engine mapped the same file multiple times.
+      - heading: Releasing mappings
+        text: While a search held an older segment open, mappings for completed indexing jobs also remained active. I changed the engine to release each mapping as soon as the last task using it finished.
+      - heading: Counting documents
+        text: I changed the counting logic to read the document count from the latest index commit. This reduced the need to reopen every segment for each count.
+    outcome: Under the same workload, the FD count stayed the same and the mapping count fell. I added monitoring and alerts for mappings per process and the maximum number of mappings for a single file.
+
+  dedup:
+    short: Sending fewer documents between nodes
+    result: Lower latency
+    title: |-
+      How many documents does
+      the first page need?
+    lead: Two search nodes can return the same document even after each removes its own duplicates. I reduced the data sent to the coordinator while preserving the first page’s sort keys and the total result count.
+    scope: Latency investigation · Patch review · Transfer and merge optimization
+    diagram: Merging the top K results from each node
+    caption: In this example, letters identify duplicate groups and numbers are scores. Both nodes return A. The document with the higher score, 98, wins.
+    sections:
+      - heading: Finding the delay
+        text: I reproduced slow queries at the deduplication, grouping and filtering stages. After reviewing a teammate’s initial patch, I focused on how many documents each node sent to the coordinator.
+      - heading: Sending only the top K
+        text: Each node selects one document per key and ranks them using the same rules. Any candidate below rank K already has K distinct keys ahead of it. I sent only the top K documents per node and counted unique keys separately.
+      - heading: Checking ties
+        text: I replayed the same queries and compared response times, total counts and sort keys before and after the change. When all sort values tie, a different document can represent the same group.
+    outcome: The test queries ran faster with the same first-page sort keys and total counts. For distance filters, I also excluded candidates outside a latitude and longitude range before calculating precise distances.
+
+  automation:
+    short: Automating issue triage, fixes and tests
+    result: In use on one product
+    title: |-
+      From a GitLab issue
+      to a patch ready for review
+    lead: Each issue required a developer to identify the product and version, edit the code, then build and test it. I automated those steps so developers could review the evidence and decide whether to open a merge request.
+    scope: Led development · Built the shared platform and deployment tools · Designed and refined plugins
+    diagram: What the tool does and what the developer decides
+    caption: The tool prepares a proposed patch and test results. A developer reviews both and decides whether to open a merge request (MR) in GitLab.
+    sections:
+      - heading: Shared workflow
+        text: I built the GitLab issue importer, product and version classifier, agent runtime and management interface. Each issue links to its proposed changes and verification results.
+      - heading: Product plugins
+        text: I designed the plugin structure to isolate steps that vary by product. Teammates wrote the product-specific logic. I reviewed and refined how the plugins worked together.
+      - heading: Testing and deployment
+        text: I connected code changes to automated builds and tests. I also built a deployment manager to simplify updates and restarts of the issue automation tool.
+    outcome: The workflow handles issues for one search engine product. Developers review each patch alongside its build and test results and open merge requests themselves.
+
+  llm:
+    short: Deploying a model and testing for regressions
+    result: Automated checks
+    title: |-
+      Evaluating an open-weight model
+      and testing real user questions
+    lead: I evaluated Korean question answering before deploying an open-weight model. In a separate project, I used real questions to reproduce failures that offline tests had missed.
+    scope: Training, evaluation and deployment · Regression dataset · Automated response checks
+    diagram: Turning a reported failure into a repeatable test
+    caption: Keeping the original questions in the evaluation set lets us check the same inputs again after a model changes.
+    sections:
+      - heading: Before deployment
+        text: I trained an open-weight language model and evaluated it on KMMLU, a collection of Korean multiple-choice questions across many subjects. I then deployed the model.
+      - heading: Reproducing failures
+        text: While evaluating another model, I spotted poor answers to questions that users had asked. I built an evaluation set from those questions and wrote a module to check the responses automatically.
+      - heading: Dialogue and tools
+        text: I tested single questions, multi-turn conversations and calls to external tools separately. I shared tool-calling code and an example agent that repeatedly plans, acts and observes the result.
+    outcome: I deployed the first model after verifying its Korean question answering performance. The separate evaluation pipeline now tests whether previously observed errors recur.
+
+  evaluation:
+    short: Testing legal search and AI assistants
+    result: Five certification tests
+    title: |-
+      Measuring search speed
+      and answer accuracy separately
+    lead: An assistant can retrieve the right document quickly and still choose the wrong answer. I tested latency, retrieval accuracy and answer selection independently.
+    scope: Legal search models · Evaluation code · Test environments · Certification support
+    diagram: What each certification test covered
+    caption: I supported one case law search test in 2024, followed by three AI assistant tests and one legal search test in 2025.
+    sections:
+      - heading: Legal search
+        text: In 2024, I built a model for retrieving court decisions and designed test scenarios. In 2025, I wrote training and evaluation code for a model that also retrieved statutes.
+      - heading: AI assistants
+        text: I measured average response time for search requests. Separate tests checked whether the assistant retrieved a relevant document and whether it selected the correct answer from that document.
+      - heading: Internal evaluation
+        text: In a separate retrieval-augmented generation (RAG) project, I identified conditions that led to incorrect answers. I built a pipeline to preprocess evaluation data and check responses across a set of questions.
+    outcome: I prepared the models, code and environments and supported all five tests. Wisenut registered two modules I co-developed for retriever training and automated RAG evaluation.
+
+  agents:
+    short: Planning the next search with two agents
+    result: Success rate +2–7 pp
+    title: |-
+      How two agents use earlier results
+      to plan the next search
+    lead: An agent that repeats a failed search makes little progress. I split the work between two agents. One evaluates earlier attempts and the other decides what to try next.
+    scope: Agent design and implementation · Experiments and evaluation · First-author talk
+    diagram: Question answering success rate by dataset
+    caption: Table 2, HCLT 2025. Gains are in percentage points (pp) over the strongest baseline for each dataset.
+    sections:
+      - heading: Using search history
+        text: I designed and built both agents. The memory agent evaluates prior actions and search results, then gives the planner guidance for choosing the next search action.
+      - heading: Comparing methods
+        text: I compared ReAct, ReAct with memory, ReAct with self-reflection and the two-agent system using the same language model and search tools. I tested 1,000 questions from each of four English and Korean datasets.
+      - heading: Scoring answers
+        text: A language model judged whether each response matched the meaning of the reference answer. StrategyQA showed the largest gain, from 77% with self-reflection to 84% with two agents.
+    outcome: Success rates exceeded the best baseline by 2–7 percentage points. I presented the paper as first author at HCLT 2025 and was named an inventor on a related patent application.
+    paper: Enhancing Real-time Search Performance with a Guidance-Driven Dual-Agent Framework
+
+  retriever:
+    short: Retaining retrieval accuracy after training on news
+    result: News Recall@5 +1.18 pp
+    title: |-
+      Can a retriever learn from news
+      and still find general knowledge?
+    lead: After further training on news, a retriever lost accuracy on general knowledge. I changed how it sampled incorrect documents and measured the effect in both domains.
+    scope: Sampling method design and implementation · Training and evaluation · First-author talk
+    diagram: Recall@5 by domain
+    caption: Table 2, HCLT 2024. Each domain had 2,000 test cases. Recall@5 measures how often a relevant document appears in the top five. Gains are in percentage points (pp).
+    sections:
+      - heading: Training setup
+        text: I built training and evaluation pipelines for query-to-document and document-to-document retrieval. I trained on 10,000 general knowledge examples and continued training on 1,000 news examples.
+      - heading: Hard negatives
+        text: Hard negatives are incorrect documents that resemble the right answer. I designed and implemented a weighted mix of hard negatives from the initial model and the model updated in each training cycle.
+      - heading: Limits of the comparison
+        text: LoRA best preserved general knowledge accuracy. My method scored 1.07 percentage points below the initial model in that domain. I used a batch size of 2 for my method and 64 for the baselines.
+    outcome: Compared with standard continued training, Recall@5 rose by 1.50 percentage points on general knowledge and 1.18 on news. My method achieved the highest news score at 92.98%.
+    paper: Enhancing Retriever with Hard Negative Sampling for Continual Learning
+
+ui:
+  cv: CV
+  menu: Portfolio navigation
+  contents: Contents
+  download: Portfolio PDF
+  projects: Selected projects
+  index: Jump to a case study
+  view_cv: View CV
+  role: My role
+  outcome: Result
+  k_label: Number of results on the first page
+  k: Results
+  table: Table 2 (PDF)
+  patent: Patent application
+  applicant: Filed by Wisenut
+  first: First case
+  next: Next case
+  pp: " pp"
+
+figures:
+  multimodal:
+    - [Image, At indexing time]
+    - [Preprocess, Count failures]
+    - [Image vector, Store in index]
+    - [Text, At query time]
+    - [Embed query, Call model API]
+    - [Query vector, Send to engine]
+    - [Vector search, Return images]
+  mapping:
+    legend: [Search starts, Indexing, Search ends]
+    rows: [Search, Before, After]
+    long: Old segment in use
+    prev: Mapping persists after the job
+    now: Mapped
+    note: Release at last use
+  dedup:
+    node: Node
+    keys: [A, B, C, D, E, F, G, H, I, J, K]
+    sent: Candidates sent 12 → 6
+    top: Top 3 after deduplication · A 98, G 95, B 94
+  automation:
+    auto: Automated steps
+    human: Developer decision
+    steps: [[Triage, Product and version], [Edit code, Plugin logic], [Verify, Build and test]]
+    review: Review patch
+    submit: Open MR
+  llm:
+    - [Find failures, Collect user questions]
+    - [Build a test set, Group failed cases]
+    - [Verify answers, Rerun the same questions]
+  evaluation:
+    columns: [Year, System, What we tested, Tests]
+    subjects: [Case law search, AI assistant, Legal search]
+    metrics: [Case law retrieval scenarios, [Average search latency, Answer selection accuracy, Retrieval accuracy], Retrieval of cases and statutes]
+    unit: ""
+  agents:
+    label: Question answering success rates
+    columns: [Dataset, Best baseline, Two agents, Gain in percentage points, Gain]
+  retriever:
+    label: Recall at 5 by domain
+    columns: [Training method, General knowledge, News]
+    rows: [Before further training, Standard continued training, LoRA, Proposed method, Gain over standard training]

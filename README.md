@@ -3,23 +3,25 @@
 <!-- repository-guide:start -->
 ## 저장소 안내
 
-tony9402의 [이력서](https://tony9402.github.io/resume/)와 [포트폴리오](https://tony9402.github.io/resume/portfolio/)를 관리하는 Jekyll 저장소입니다. `modern-resume-theme`를 기반으로 합니다.
+tony9402의 [한국어 이력서](https://tony9402.github.io/resume/), [영문 이력서](https://tony9402.github.io/resume/en/), [한국어 포트폴리오](https://tony9402.github.io/resume/portfolio/), [영문 포트폴리오](https://tony9402.github.io/resume/en/portfolio/)를 관리하는 Jekyll 저장소입니다. `modern-resume-theme`를 기반으로 합니다.
 
 | 경로 | 내용 |
 | --- | --- |
-| [_config.yml](_config.yml) | 이력서 내용과 사이트 설정 |
-| [_data/portfolio.yml](_data/portfolio.yml) | 포트폴리오 원고와 목차 |
-| [portfolio/](portfolio/) | 포트폴리오 페이지 |
-| [output/pdf/](output/pdf/) | 이력서, 포트폴리오, 통합 PDF |
-| [index.md](index.md) | 사이트의 메인 페이지 |
+| [_config.yml](_config.yml) | 한국어 이력서 원고, 공통 연락처와 사이트 설정 |
+| [_data/resume_en.yml](_data/resume_en.yml) | 영문 이력서 원고 |
+| [_data/portfolio.yml](_data/portfolio.yml) | 한국어 포트폴리오 원고와 두 언어의 공통 사례 순서·연도·출처 |
+| [_data/portfolio_en.yml](_data/portfolio_en.yml) | 영문 포트폴리오 원고와 도표 문구 |
+| [portfolio/](portfolio/), [en/portfolio/](en/portfolio/) | 한국어·영문 포트폴리오 페이지 |
+| [output/pdf/](output/pdf/) | 한국어·영문 이력서, 포트폴리오, 통합 PDF |
+| [index.md](index.md), [en/index.md](en/index.md) | 한국어·영문 이력서 페이지 |
 | [_layouts/](_layouts/) | 페이지 레이아웃 |
 | [_includes/](_includes/) | 화면 구성 요소 |
 | [assets/](assets/) | 스타일과 클라이언트 스크립트 |
 | [LICENSE](LICENSE) | 원본 테마의 라이선스 |
 
-원고를 수정한 뒤 `bundle exec jekyll build`로 웹페이지와 PDF 3개를 생성합니다. [로컬 빌드 안내](#running-locally)에 설치 방법과 미리보기 명령이 있습니다.
+원고를 수정한 뒤 `bundle exec jekyll build`로 웹페이지와 PDF 6개를 생성합니다. [로컬 빌드 안내](#running-locally)에 설치 방법과 미리보기 명령이 있습니다.
 
-GitHub Pages는 `main` 브랜치 루트에서 사이트를 빌드합니다. 원고와 템플릿, 빌드 스크립트, `output/pdf/`의 공개용 PDF 3개를 함께 커밋합니다. `_site/`, 로컬 환경 설정, 분석 자료와 증빙 원본은 제외합니다.
+GitHub Pages는 `main` 브랜치 루트에서 사이트를 빌드합니다. 원고와 템플릿, 빌드 스크립트, `output/pdf/`의 공개용 PDF 6개를 함께 커밋합니다. `_site/`, 로컬 환경 설정, 분석 자료와 증빙 원본은 제외합니다.
 
 목적과 구현 범위, 구성 분석은 [Explain.md](Explain.md)를 참고하세요.
 
@@ -159,29 +161,42 @@ python3 -m venv .venv
 .venv/bin/python3 -m playwright install chromium
 ```
 
-Run `bundle exec jekyll serve` and open [the resume](http://127.0.0.1:4000/resume/).
-Select **포트폴리오** to read [the portfolio](http://127.0.0.1:4000/resume/portfolio/).
-Both pages offer an individual PDF and a **통합 PDF** download. The combined
-file starts with the resume, followed by the portfolio. It keeps the original
-page numbers for each section. The two cover links jump between sections
-inside the file, so they also work offline.
+Run `bundle exec jekyll serve` to preview both languages.
 
-Edit the resume in `_config.yml` and the portfolio in `_data/portfolio.yml`.
-Portfolio diagrams live in `_includes/portfolio/`. Each case should fit on one
-A4 page. Saving content rebuilds both pages and all three PDFs. Wait for the rebuild to
-finish, then refresh the browser. Restart the server after changing build
-settings, plugins or the base URL.
+| Language | CV | Portfolio |
+| --- | --- | --- |
+| 한국어 | [이력서](http://127.0.0.1:4000/resume/) | [포트폴리오](http://127.0.0.1:4000/resume/portfolio/) |
+| English | [CV](http://127.0.0.1:4000/resume/en/) | [Portfolio](http://127.0.0.1:4000/resume/en/portfolio/) |
+
+Use the globe menu in the header to switch languages. The portfolio keeps
+the current case in view. Each page offers an individual PDF and a combined
+PDF in the selected language. The combined file starts with the CV and
+retains the original page numbers for both sections. Links between sections,
+case links in the CV and the portfolio contents also work offline.
+
+Edit the Korean CV in `_config.yml` and the English CV in `_data/resume_en.yml`.
+Both CVs share the contact details and profile photo in `_config.yml`.
+The portfolio uses `_data/portfolio.yml` for Korean and `_data/portfolio_en.yml`
+for English. Update the copy in both languages. Each Korean case's `figure`
+key selects the matching English case and diagram. Keep case numbers stable
+because both CVs link to them.
+
+Each case should fit on one A4 page. The shared diagrams live in
+`_includes/portfolio/`. Saving content rebuilds all four pages and six PDFs.
+Wait for the rebuild to finish, then refresh the browser. Restart the server
+after changing build settings, plugins or the base URL.
 
 For a one-time build, run `bundle exec jekyll build`. The local post-write hook
-uses Chromium to render both pages and pypdf to merge them. It saves the
-following files in both the project root and the Jekyll destination.
+uses Chromium to print all four pages and pypdf to merge each language's pair.
+It saves these files in both the project root and the Jekyll destination.
 
-- `output/pdf/minsang-kim-resume.pdf`
-- `output/pdf/minsang-kim-portfolio.pdf`
-- `output/pdf/minsang-kim-combined.pdf`
+| Document | Korean | English |
+| --- | --- | --- |
+| CV | `output/pdf/minsang-kim-resume.pdf` | `output/pdf/minsang-kim-resume-en.pdf` |
+| Portfolio | `output/pdf/minsang-kim-portfolio.pdf` | `output/pdf/minsang-kim-portfolio-en.pdf` |
+| Combined | `output/pdf/minsang-kim-combined.pdf` | `output/pdf/minsang-kim-combined-en.pdf` |
 
-In the individual files, the **포트폴리오** link on the resume opens the web
-portfolio. The **이력서 보기** link on the portfolio cover opens the web resume.
+The individual PDFs link to the web CV or portfolio in the same language.
 During `jekyll serve`, individual PDFs from the preview link to the running
 server. For sharing, use the copies in the project's `output/pdf/` directory.
 They link to the public site configured in `_config.yml` and require the
@@ -204,7 +219,7 @@ This project is intended to be a safe, welcoming space for collaboration, and co
 
 ### Locally
 
-Follow [Running locally](#running-locally) to preview changes and regenerate all three PDFs.
+Follow [Running locally](#running-locally) to preview changes and regenerate all six PDFs.
 
 ### Docker
 

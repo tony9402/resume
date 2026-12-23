@@ -1,0 +1,70 @@
+@media screen {
+  .language-switch {
+    position: relative;
+    display: inline-block;
+    z-index: 3;
+    text-align: left;
+    font: 600 14px/1.35 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    letter-spacing: 0;
+    color: #00695d;
+  }
+  .header-left .language-switch { vertical-align: .45em; margin-left: 8px; }
+  .bar .language-switch, .dark .language-switch { color: #e1f2eb; }
+  .language-switch summary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    cursor: pointer;
+    list-style: none;
+    padding: 7px 11px;
+    white-space: nowrap;
+    border: 1px solid #b5cfc9;
+    border-radius: 24px;
+  }
+  .language-switch summary::-webkit-details-marker { display: none; }
+  .language-switch summary::after {
+    content: "";
+    width: 6px;
+    height: 6px;
+    margin: -3px 1px 0 3px;
+    border: solid currentColor;
+    border-width: 0 1.5px 1.5px 0;
+    transform: rotate(45deg);
+  }
+  .language-switch[open] summary::after { transform: rotate(225deg); margin-top: 3px; }
+  .language-switch summary:hover, .language-switch[open] summary {
+    color: #fff;
+    background: #00695d;
+    border-color: #00695d;
+  }
+  .language-options {
+    position: absolute;
+    right: 0;
+    top: calc(100% + 6px);
+    padding: 5px;
+    width: 140px;
+    background: #fff;
+    border: 1px solid #cedcd6;
+    border-radius: 12px;
+    box-shadow: 0 6px 24px #102e3226;
+  }
+  .language-options a {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px;
+    border-radius: 7px;
+    color: #193438;
+  }
+  .language-options a:hover, .language-options a[aria-current] {
+    text-decoration: none;
+    background: #edf4f0;
+    color: #00695d;
+  }
+  .language-options a[aria-current]::after { content: "✓"; }
+  .language-switch :focus-visible { outline: 2px solid #e58f41; outline-offset: 2px; }
+}
+@media print {
+  .language-switch { display: none !important; }
+}

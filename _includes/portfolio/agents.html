@@ -1,11 +1,11 @@
-<table class="chartA" aria-label="질의응답 성공률 비교">
+<table class="chartA" aria-label="{{ fig.label }}">
   <thead>
-    <tr><th>평가셋</th><th>최고 비교군</th><th>제안 기법</th><th class="barcell" aria-label="차이 막대"></th><th>차이</th></tr>
+    <tr><th>{{ fig.columns[0] }}</th><th>{{ fig.columns[1] }}</th><th>{{ fig.columns[2] }}</th><th class="barcell" aria-label="{{ fig.columns[3] }}"></th><th>{{ fig.columns[4] }}</th></tr>
   </thead>
   <tbody>
-    <tr><th scope="row">HotpotQA</th><td>75%</td><td class="best">79%</td><td class="barcell"><span class="gain" style="--n:57.14%"></span></td><td class="best">+4%p</td></tr>
-    <tr><th scope="row">StrategyQA</th><td>77%</td><td class="best">84%</td><td class="barcell"><span class="gain" style="--n:100%"></span></td><td class="best">+7%p</td></tr>
-    <tr><th scope="row">Ko-StrategyQA</th><td>70%</td><td class="best">74%</td><td class="barcell"><span class="gain" style="--n:57.14%"></span></td><td class="best">+4%p</td></tr>
-    <tr><th scope="row">KoSQuAD</th><td>69%</td><td class="best">71%</td><td class="barcell"><span class="gain" style="--n:28.57%"></span></td><td class="best">+2%p</td></tr>
+    <tr><th scope="row">HotpotQA</th><td>75%</td><td class="best">79%</td><td class="barcell"><span class="gain" style="--n:57.14%"></span></td><td class="best">+4{{ ui.pp }}</td></tr>
+    <tr><th scope="row">StrategyQA</th><td>77%</td><td class="best">84%</td><td class="barcell"><span class="gain" style="--n:100%"></span></td><td class="best">+7{{ ui.pp }}</td></tr>
+    <tr><th scope="row">Ko-StrategyQA</th><td>70%</td><td class="best">74%</td><td class="barcell"><span class="gain" style="--n:57.14%"></span></td><td class="best">+4{{ ui.pp }}</td></tr>
+    <tr><th scope="row">KoSQuAD</th><td>69%</td><td class="best">71%</td><td class="barcell"><span class="gain" style="--n:28.57%"></span></td><td class="best">+2{{ ui.pp }}</td></tr>
   </tbody>
 </table>

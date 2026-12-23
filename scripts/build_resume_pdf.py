@@ -13,9 +13,6 @@ from playwright.sync_api import sync_playwright
 
 
 ROOT = Path(__file__).resolve().parents[1]
-RESUME_PDF = Path("output/pdf/minsang-kim-resume.pdf")
-PORTFOLIO_PDF = Path("output/pdf/minsang-kim-portfolio.pdf")
-COMBINED_PDF = Path("output/pdf/minsang-kim-combined.pdf")
 CHROMIUM_DATE = re.compile(rb"^/(CreationDate|ModDate) \(D:\d{14}\+00'00'\)", re.MULTILINE)
 
 
@@ -58,6 +55,9 @@ def print_portfolio(page):
         .map(sheet => sheet.id)""")
     if overflow:
         raise RuntimeError(f"Portfolio content exceeds A4 on: {', '.join(overflow)}")
+    missing = page.locator("main .sheet h2:empty, main .sheet .outcome p:empty, .index b:empty")
+    if missing.count():
+        raise RuntimeError(f"Missing translated case content on {page.url}")
     return page.pdf(
         format="A4", prefer_css_page_size=True, print_background=True, tagged=True, outline=True,
     )
@@ -81,6 +81,8 @@ def print_versions(page, print_pdf, selector, target_path, public_url):
 
     # Relative case links must follow the cover link, never the renderer's test host.
     cases = page.locator('a[href*="portfolio/#case-"]')
+    if cases.evaluate_all("(links, path) => links.some(a => a.pathname !== path)", target_path):
+        raise RuntimeError(f"Case link targets another language on {page.url}")
 
     def render_copy(base_url):
         link.evaluate("(a, href) => a.href = href", base_url)
@@ -119,14 +121,16 @@ def link_section(source, href, destination, cases=None):
     return found
 
 
-def combine(resume, portfolio, resume_url, portfolio_url, author):
+def combine(resume, portfolio, resume_url, portfolio_url, author, lang):
     # Only the interpreter selected by the Jekyll hook needs the merger.
     from pypdf import PdfReader, PdfWriter
 
+    english = lang == "en"
+    title = "CV and Portfolio" if english else "이력서 및 포트폴리오"
     writer = PdfWriter()
-    writer.append(PdfReader(BytesIO(resume)), outline_item="이력서")
+    writer.append(PdfReader(BytesIO(resume)), outline_item="CV" if english else "이력서")
     cover = len(writer.pages)
-    writer.append(PdfReader(BytesIO(portfolio)), outline_item="포트폴리오")
+    writer.append(PdfReader(BytesIO(portfolio)), outline_item="Portfolio" if english else "포트폴리오")
     cases = writer.named_destinations
     for i in range(cover):
         found = link_section(writer.pages[i], portfolio_url, writer.pages[cover], cases)
@@ -134,7 +138,7 @@ def combine(resume, portfolio, resume_url, portfolio_url, author):
             raise RuntimeError(f"Missing PDF link to {portfolio_url}")
     if not link_section(writer.pages[cover], resume_url, writer.pages[0]):
         raise RuntimeError(f"Missing PDF link to {resume_url}")
-    writer.add_metadata({"/Title": f"{author} | 이력서 및 포트폴리오", "/Author": author})
+    writer.add_metadata({"/Title": f"{author} | {title}", "/Author": author})
     output = BytesIO()
     writer.write(output)
     return output.getvalue()
@@ -157,35 +161,47 @@ def render(site, baseurl, public_url):
         else:
             route.abort()
 
+    def open_page(page, path, lang, output, combined, kind):
+        page.goto("https://resume.test" + path)
+        page.evaluate("document.fonts.ready")
+        if page.locator("html").get_attribute("lang").split("-")[0] != lang:
+            raise RuntimeError(f"Unexpected language on {page.url}")
+        for code, folder in (("ko", ""), ("en", "en/")):
+            href = prefix + folder + ("portfolio/" if kind == "portfolio" else "")
+            if page.locator(f'.language-switch a[hreflang="{code}"][href="{href}"]').count() != 1:
+                raise RuntimeError(f"Missing language option {code} on {page.url}")
+        check_download(page, f"a.{kind}-download", prefix + output.as_posix())
+        check_download(page, "a.combined-download", prefix + combined.as_posix())
+
+    outputs = {}
     with sync_playwright() as playwright:
         browser = playwright.chromium.launch()
         page = browser.new_page(locale="ko-KR", color_scheme="light")
         page.route("https://resume.test/**", local_asset)
         page.emulate_media(media="print")
-        base = "https://resume.test" + prefix
-        page.goto(base)
-        page.evaluate("document.fonts.ready")
-        author = page.locator(".header-left h1").inner_text().strip()
-        check_download(page, "a.resume-download", prefix + RESUME_PDF.as_posix())
-        check_download(page, "a.combined-download", prefix + COMBINED_PDF.as_posix())
-        portfolio_path = prefix + "portfolio/"
-        if not page.locator(f'a.portfolio-link[href="{portfolio_path}"]').count():
-            raise RuntimeError("Missing link from resume to portfolio")
-        resume, portfolio_url = print_versions(page, print_resume, "a.portfolio-print", portfolio_path, public_url)
+        for lang, folder, suffix in (("ko", "", ""), ("en", "en/", "-en")):
+            home = prefix + folder
+            projects = home + "portfolio/"
+            cv_pdf = Path(f"output/pdf/minsang-kim-resume{suffix}.pdf")
+            portfolio_pdf = Path(f"output/pdf/minsang-kim-portfolio{suffix}.pdf")
+            combined_pdf = Path(f"output/pdf/minsang-kim-combined{suffix}.pdf")
 
-        page.goto(base + "portfolio/")
-        page.evaluate("document.fonts.ready")
-        check_download(page, "a.portfolio-download", prefix + PORTFOLIO_PDF.as_posix())
-        check_download(page, "a.combined-download", prefix + COMBINED_PDF.as_posix())
-        portfolio, resume_url = print_versions(page, print_portfolio, "a.resume-print", prefix, public_url)
+            open_page(page, home, lang, cv_pdf, combined_pdf, "resume")
+            author = page.locator(".header-left h1").inner_text().strip()
+            if page.locator(f'a.portfolio-link[href="{projects}"]').count() != 1:
+                raise RuntimeError(f"Missing link from resume to portfolio on {page.url}")
+            resume, portfolio_url = print_versions(page, print_resume, "a.portfolio-print", projects, public_url)
+
+            open_page(page, projects, lang, portfolio_pdf, combined_pdf, "portfolio")
+            if page.locator(f'a.logo[href="{home}"]').count() != 1:
+                raise RuntimeError(f"Missing link from portfolio to resume on {page.url}")
+            portfolio, resume_url = print_versions(page, print_portfolio, "a.resume-print", home, public_url)
+            combined = combine(resume.shared, portfolio.shared, resume_url, portfolio_url, author, lang)
+            outputs[cv_pdf] = resume
+            outputs[portfolio_pdf] = portfolio
+            outputs[combined_pdf] = PdfCopies(combined, combined)
         browser.close()
-
-    combined = combine(resume.shared, portfolio.shared, resume_url, portfolio_url, author)
-    return {
-        RESUME_PDF: resume,
-        PORTFOLIO_PDF: portfolio,
-        COMBINED_PDF: PdfCopies(combined, combined),
-    }
+    return outputs
 
 
 def comparison_key(data):

@@ -1,3 +1,8 @@
+title: 검색과 AI 엔지니어링 포트폴리오
+heading: 검색 모델 연구부터
+emphasis: 검색엔진 개발까지
+byline: ㈜와이즈넛  ·  검색·AI 연구개발
+
 intro: 문장으로 이미지를 찾는 기능을 제품에 적용하고, 반복 색인 중 파일 매핑이 쌓이는 문제를 해결했습니다. 제품 개발과 검색 모델 연구에서 직접 맡은 일과 검증 결과를 담았습니다.
 
 highlights:
@@ -187,3 +192,66 @@ cases:
     table_link: "https://koreascience.kr/article/CFKO202404272002415.pdf#page=5"
     patent: 10-2024-0171095
     patent_link: https://doi.org/10.8080/1020240171095
+
+ui:
+  cv: 이력서
+  menu: 포트폴리오 메뉴
+  contents: 목차
+  download: 포트폴리오 PDF
+  projects: 주요 프로젝트
+  index: 사례별 바로가기
+  view_cv: 이력서 보기
+  role: 담당
+  outcome: 결과
+  k_label: 첫 페이지 결과 수
+  k: 결과 수
+  table: 표 2 (PDF)
+  patent: 특허 출원
+  applicant: 출원인 ㈜와이즈넛
+  first: 첫 사례 읽기
+  next: 다음 사례
+  pp: "%p"
+
+figures:
+  multimodal:
+    - [이미지, 색인 시점]
+    - [이미지 전처리, 변환 실패 집계]
+    - [이미지 벡터, 색인에 저장]
+    - [텍스트, 검색 시점]
+    - [질의 임베딩, 모델 서버 연동]
+    - [질의 벡터, 검색 요청]
+    - [벡터 검색, 관련 이미지 반환]
+  mapping:
+    legend: [검색 시작, 색인 작업, 검색 종료]
+    rows: [검색기, 수정 전, 수정 후]
+    long: 기존 색인 조각 유지
+    prev: 작업 후에도 임시 매핑 유지
+    now: 임시 매핑
+    note: 필요한 작업이 끝나면 해제
+  dedup:
+    node: 노드
+    keys: [가, 나, 다, 라, 마, 바, 사, 아, 자, 차, 카]
+    sent: 전송 후보 12건 → 6건
+    top: 중복 제거 후 상위 3건 · 가 98, 사 95, 나 94
+  automation:
+    auto: 도구가 자동으로 실행
+    human: 담당 개발자가 판단
+    steps: [[이슈 분류, 제품·버전], [코드 수정, 제품별 로직], [검증, 빌드·테스트]]
+    review: 변경 검토
+    submit: MR 등록
+  llm:
+    - [오류 발견, 실사용 질문 수집]
+    - [평가셋 구축, 오류 사례 정리]
+    - [응답 검증, 같은 질문으로 재검사]
+  evaluation:
+    columns: [연도, 대상, 평가 항목, 시험]
+    subjects: [판례 검색, AI 어시스턴트, 법률 검색]
+    metrics: [판례 검색 시나리오, [검색 평균 응답시간, 답변 선택 정확성, 문서 검색 정확성], 판례·법령 검색 성능]
+    unit: 건
+  agents:
+    label: 질의응답 성공률 비교
+    columns: [평가셋, 최고 비교군, 제안 기법, 차이 막대, 차이]
+  retriever:
+    label: 평가 분야별 Recall at 5
+    columns: [실험 조건, 일반상식, 뉴스]
+    rows: [추가 학습 전, 일반 추가 학습, LoRA, 제안 기법, 일반 추가 학습 대비]

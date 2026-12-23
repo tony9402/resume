@@ -1,5 +1,5 @@
 <ol class="runbook">
-  <li><small class="mono">01</small><b>오류 발견</b><span>실사용 질문 수집</span></li>
-  <li><small class="mono">02</small><b>평가셋 구축</b><span>오류 사례 정리</span></li>
-  <li><small class="mono">03</small><b>응답 검증</b><span>같은 질문으로 재검사</span></li>
+  {% for step in fig %}
+    <li><small class="mono">0{{ forloop.index }}</small><b>{{ step[0] }}</b><span>{{ step[1] }}</span></li>
+  {% endfor %}
 </ol>

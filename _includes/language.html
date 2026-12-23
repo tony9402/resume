@@ -1,0 +1,12 @@
+<details class="language-switch no-print">
+  <summary aria-label="{% if page.lang == 'en' %}Language, English{% else %}언어 선택, 한국어{% endif %}">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+      <circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.5" ry="10"/><path d="M2 12h20"/>
+    </svg>
+    {% if page.lang == 'en' %}English{% else %}한국어{% endif %}
+  </summary>
+  <div class="language-options">
+    <a lang="ko" hreflang="ko" href="{{ include.path | relative_url }}"{% unless page.lang == 'en' %} aria-current="page"{% endunless %}>한국어</a>
+    <a lang="en" hreflang="en" href="{{ '/en' | append: include.path | relative_url }}"{% if page.lang == 'en' %} aria-current="page"{% endif %}>English</a>
+  </div>
+</details>

@@ -18,8 +18,11 @@ vendor/
 !/output/pdf/
 /output/pdf/*
 !/output/pdf/minsang-kim-resume.pdf
+!/output/pdf/minsang-kim-resume-en.pdf
 !/output/pdf/minsang-kim-portfolio.pdf
+!/output/pdf/minsang-kim-portfolio-en.pdf
 !/output/pdf/minsang-kim-combined.pdf
+!/output/pdf/minsang-kim-combined-en.pdf
 
 ### C++ ###
 # Prerequisites

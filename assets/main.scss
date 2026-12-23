@@ -89,7 +89,7 @@ ul.icons .resume-actions a.portfolio-link {
   body { color: #193438; }
   .container { max-width: 1040px; }
   .header-container { margin-top: 3rem; }
-  .header-left h1 { font-weight: 700; letter-spacing: -.04em; }
+  .header-left h1 { display: inline; font-weight: 700; letter-spacing: -.04em; }
   .header-left h2 { font-weight: 400; margin-top: .6rem; }
   .profile-img { width: 132px; height: 132px; margin-bottom: 0; }
   .page-content {
@@ -143,11 +143,16 @@ ul.icons .resume-actions a.portfolio-link {
 
 @media screen and (min-width: 768px) and (max-width: 991px) {
   ul.icons .resume-actions a { padding: 0 .6em; font-size: 1.35rem; }
+  html[lang="en"] .header-left h1 { font-size: 3rem; }
+  html[lang="en"] .header-right .icons { max-width: 365px; }
+  html[lang="en"] .pdf-actions { margin-top: 1rem; }
 }
 
 @media screen and (max-width: 549px) {
+  html[lang="en"] .header-left h1 { font-size: clamp(2.8rem, 8.4vw, 4rem); }
   ul.icons li.pdf-actions {
     display: flex;
+    flex-wrap: wrap;
     justify-content: center;
     padding: 0;
     margin-top: 1.2rem;
@@ -209,6 +214,12 @@ ul.icons .resume-actions a.portfolio-link {
   }
   #selected-publications ~ .layout .content p:first-child { margin-bottom: 1pt; }
   #patent-applications ~ .layout .details { margin-bottom: 1pt; }
+  html[lang="en"] .page-content {
+    p, ul, .layout .details p, .layout .details .link { line-height: 1.34; }
+    li + li { margin-top: .28em; }
+    .content > ul + p { margin-top: 5pt; }
+    .layout h4 { text-wrap: pretty; }
+  }
   .layout .details { margin-bottom: 3pt; }
   .layout .details, .layout .content { float: none; display: block; }
   .footer-container { display: none; }

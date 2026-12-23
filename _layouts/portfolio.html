@@ -1,0 +1,141 @@
+---
+---
+{% assign portfolio = site.data.portfolio -%}
+{% assign cv = site -%}
+{% assign home_path = '/' -%}
+{% assign display_name = 'KIM MINSANG' -%}
+{% if page.lang == 'en' -%}
+  {% assign portfolio = site.data.portfolio_en -%}
+  {% assign cv = site.data.resume_en -%}
+  {% assign home_path = '/en/' -%}
+  {% assign display_name = cv.name | upcase -%}
+  {% assign pdf_suffix = '-en' -%}
+{% endif -%}
+{% assign ui = portfolio.ui -%}
+{% assign projects = site.data.portfolio.cases -%}
+{% assign total_pages = projects.size | plus: 1 | prepend: '0' | slice: -2, 2 -%}
+<!doctype html>
+<html lang="{{ page.lang | default: site.lang }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>{{ cv.name | escape }} · {{ portfolio.title | escape }}</title>
+  <link rel="alternate" hreflang="ko" href="{{ '/portfolio/' | absolute_url | escape }}">
+  <link rel="alternate" hreflang="en" href="{{ '/en/portfolio/' | absolute_url | escape }}">
+  <link rel="stylesheet" href="{{ '/assets/language.css' | relative_url }}">
+  <script defer src="{{ '/assets/js/language.js' | relative_url }}"></script>
+  <link rel="stylesheet" href="{{ '/assets/portfolio.css' | relative_url }}">
+  <script defer src="{{ '/assets/js/portfolio.js' | relative_url }}"></script>
+</head>
+<body>
+  <header class="bar">
+    <div>
+      <a class="logo" href="{{ home_path | relative_url }}">
+        <span class="back">← {{ ui.cv }}</span>
+        <span class="dot"></span><strong>{{ display_name }}</strong>
+      </a>
+      <nav aria-label="{{ ui.menu }}">
+        {% include language.html path='/portfolio/' %}
+        <a href="#overview">{{ ui.contents }}</a>
+        <a class="action portfolio-download" href="{{ '/output/pdf/minsang-kim-portfolio' | append: pdf_suffix | append: '.pdf' | relative_url }}"
+           download="{% if page.lang == 'en' %}Minsang-Kim-Portfolio.pdf{% else %}{{ cv.name | escape }}-포트폴리오.pdf{% endif %}" type="application/pdf">
+          {% include download-icon.html %}
+          {{ ui.download }}
+        </a>
+        {% include combined-download.html %}
+      </nav>
+    </div>
+  </header>
+  <main>
+    <section class="sheet cover" id="overview">
+      <div class="hero">
+        <img src="{{ '/assets/portfolio-orbits.svg' | relative_url }}" alt="">
+        <div class="kicker">ENGINEERING PORTFOLIO &nbsp; / &nbsp; 2024 – 2026</div>
+        <h1>{{ portfolio.heading | escape }}<br><em>{{ portfolio.emphasis | escape }}</em></h1>
+        <div class="byline"><b>{{ cv.name | escape }}</b><span>{{ portfolio.byline | escape }}</span></div>
+      </div>
+      <p class="intro">{{ portfolio.intro | escape }}</p>
+      <dl class="record">
+        {% for item in portfolio.highlights %}
+          <div><dt>{{ item.label | escape }}</dt><dd>{{ item.value | escape }}</dd></div>
+        {% endfor %}
+      </dl>
+      <div class="index-title row">
+        <b>{{ ui.projects }}</b><span class="mono">{{ projects.size | prepend: '0' | slice: -2, 2 }} CASES</span>
+      </div>
+      <nav class="index" aria-label="{{ ui.index }}">
+        {% for entry in projects %}
+          {% assign project = entry %}
+          {% if page.lang == 'en' %}{% assign project = portfolio.cases[entry.figure] %}{% endif %}
+          {% assign number = forloop.index | prepend: '0' | slice: -2, 2 %}
+          <a href="#case-{{ number }}">
+            <span class="num">{{ number }}</span>
+            <b>{{ project.short | escape }}</b>
+            <span class="tag" data-year="{{ entry.year }}">{{ project.result | escape }}</span>
+            <span class="year mono">{{ entry.year }}</span>
+            <i aria-hidden="true">↗</i>
+          </a>
+        {% endfor %}
+      </nav>
+      <div class="links">
+        <a class="printonly resume-print" href="{{ home_path | absolute_url | escape }}">{{ ui.view_cv }}</a>
+        {% if site.email %}<a href="mailto:{{ site.email | escape }}">{{ site.email | escape }}</a>{% endif %}
+        {% if site.github_username %}<a href="https://github.com/{{ site.github_username | cgi_escape }}">GitHub</a>{% endif %}
+        {% if site.linkedin_username %}<a href="https://www.linkedin.com/in/{{ site.linkedin_username | cgi_escape }}">LinkedIn</a>{% endif %}
+      </div>
+      {% include portfolio/footer.html index=0 %}
+    </section>
+
+    {% for entry in projects %}
+      {% assign project = entry %}
+      {% if page.lang == 'en' %}{% assign project = portfolio.cases[entry.figure] %}{% endif %}
+      {% assign number = forloop.index | prepend: '0' | slice: -2, 2 %}
+      <section class="sheet case-{{ entry.figure }}" id="case-{{ number }}">
+        <header class="eyebrow">
+          <div><span class="sectionNo">{{ number }}</span><span class="kicker">{{ entry.tag }}</span></div>
+          <span class="docid">WISENUT · {{ entry.year }}</span>
+        </header>
+        <h2>{{ project.title | escape | newline_to_br }}</h2>
+        <p class="lead">{{ project.lead | escape }}</p>
+        <p class="role"><b>{{ ui.role }}</b>{{ project.scope | escape }}</p>
+        <figure>
+          <figcaption>
+            {{ project.diagram | escape }}
+            {% if entry.figure == 'dedup' %}
+              <div class="chooser" role="group" aria-label="{{ ui.k_label }}">
+                <span>{{ ui.k }}</span>
+                {% for k in (2..5) %}
+                  <button type="button" value="{{ k }}" aria-pressed="{% if k == 3 %}true{% else %}false{% endif %}">{{ k }}</button>
+                {% endfor %}
+              </div>
+              <span class="small printonly" id="print-k">K = 3</span>
+            {% elsif project.paper %}
+              <span class="small">HCLT {{ entry.year }}</span>
+            {% else %}
+              <span class="small">FIG. {{ number }}</span>
+            {% endif %}
+          </figcaption>
+          {% assign fig = portfolio.figures[entry.figure] %}
+          {% include portfolio/{{ entry.figure }}.html %}
+          <p class="cap">{{ project.caption | escape }}</p>
+        </figure>
+        {% for part in project.sections %}
+          <div class="part"><h3>{{ part.heading | escape }}</h3><p>{{ part.text | escape }}</p></div>
+        {% endfor %}
+        <div class="outcome"><b>{{ ui.outcome }}</b><p>{{ project.outcome | escape }}</p></div>
+        {% if project.paper %}
+          <div class="source">
+            HCLT {{ entry.year }} · <a href="{{ entry.link | escape }}">{{ project.paper | escape }}</a>
+            · <a href="{{ entry.table_link | escape }}">{{ ui.table }}</a>
+            {% if entry.patent %}
+              <br><a href="{{ entry.patent_link }}">{{ ui.patent }} {{ entry.patent }}</a> · {{ ui.applicant }}
+            {% endif %}
+          </div>
+        {% endif %}
+        {% include portfolio/footer.html index=forloop.index %}
+      </section>
+    {% endfor %}
+  </main>
+</body>
+</html>

@@ -1,8 +1,9 @@
 <div class="container header-container">
   <div class="row">
     <div class="col-xs-12 col-sm-4 col-md-5 col-lg-6 header-left">
-      <h1>{{ site.name | escape }}</h1>
-      <h2>{{ site.title | escape }}</h2>
+      <h1>{{ cv.name | escape }}</h1>
+      {% include language.html path='/' %}
+      <h2>{{ cv.title | escape }}</h2>
     </div>
     <div class="col-xs-12 col-sm-8 col-md-7 col-lg-6 header-right">
       <ul class="icons no-print">
@@ -105,17 +106,18 @@
           </li>
         {% endfor %}
         <li class="resume-actions">
-          <a class="portfolio-link" href="{{ '/portfolio/' | relative_url }}">
-            포트폴리오
+          <a class="portfolio-link" href="{{ portfolio_path | relative_url }}">
+            {{ cv.portfolio_label | default: '포트폴리오' }}
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="M4 12h16m-7-7 7 7-7 7"/>
             </svg>
           </a>
         </li>
         <li class="resume-actions pdf-actions">
-          <a class="resume-download" href="{{ '/output/pdf/minsang-kim-resume.pdf' | relative_url }}" download="{{ site.name | escape }}-이력서.pdf" type="application/pdf">
+          <a class="resume-download" href="{{ '/output/pdf/minsang-kim-resume' | append: pdf_suffix | append: '.pdf' | relative_url }}"
+             download="{% if page.lang == 'en' %}Minsang-Kim-CV.pdf{% else %}{{ site.name | escape }}-이력서.pdf{% endif %}" type="application/pdf">
             {% include download-icon.html %}
-            이력서 PDF
+            {% if page.lang == 'en' %}CV PDF{% else %}이력서 PDF{% endif %}
           </a>
           {% include combined-download.html %}
         </li>
@@ -137,7 +139,7 @@
         </p>
       {%- endif -%}
       <p class="resume-profiles">
-        <a class="portfolio-print" href="{{ '/portfolio/' | absolute_url | escape }}">포트폴리오</a>
+        <a class="portfolio-print" href="{{ portfolio_path | absolute_url | escape }}">{{ cv.portfolio_label | default: '포트폴리오' }}</a>
         {% if site.github_username %}<a href="https://github.com/{{ site.github_username | cgi_escape | escape }}">GitHub</a>{% endif %}
         {% if site.linkedin_username %}<a href="https://www.linkedin.com/in/{{ site.linkedin_username | cgi_escape | escape }}">LinkedIn</a>{% endif %}
       </p>

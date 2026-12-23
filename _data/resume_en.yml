@@ -1,0 +1,246 @@
+name: Minsang Kim
+title: Search & NLP Engineer
+portfolio_label: Portfolio
+about_content: |
+  I build search engines and language models at **Wisenut**. I designed and implemented **text-to-image search**, a feature we shipped to customers as part of our vector search engine.
+
+  In my research, I built a search system with two agents. One evaluates past results and the other plans the next search. On four Korean and English datasets, the system’s **question answering success rate** was **2–7 percentage points** higher than the best baseline for each dataset.
+
+  I presented **two first-author papers at HCLT**. Wisenut named me as an inventor on **three patent applications**.
+
+  South Korea’s Expert Research Personnel program · Expected completion on April 18, 2027
+
+content:
+  - title: Technical Skills
+    layout: text
+    content: |
+      - **Search and model training** · Python, PyTorch, Transformers, FAISS, DeepSpeed, FSDP
+      - **Model serving and backend** · vLLM, FastAPI, Celery, Redis, MySQL, Docker
+      - **Data and monitoring** · Elasticsearch, Prometheus, Grafana
+
+  - title: Work Experience
+    layout: list
+    content:
+      - layout: top
+        title: Wisenut
+        sub_title: Search and AI R&D
+        caption: Apr 2024 – Present · R&D Team 1 since Dec 2026
+        link: https://www.wisenut.com
+        link_text: Company website
+        description: |
+          **Search engineering · AI Product Team · Jan – Dec 2026**
+
+          - **[Multimodal search](portfolio/#case-01)** · Added image indexing and text queries to a vector search engine. Integrated an embedding service and tracked failed image conversions to identify gaps in the index.
+          - **[Indexing reliability](portfolio/#case-02)** · Traced a buildup of file mappings with Prometheus and Grafana. Changed the mapping lifetime and document count logic, then verified fewer mappings under the same workload.
+          - **[Distributed search](portfolio/#case-03)** · Reduced merge costs by having each node send only the candidates needed for the first page. Replaying the same queries showed lower latency with no change in total result counts or sort keys for the top results.
+
+          **[Issue automation](portfolio/#case-04) · 2026**
+
+          - Led development of a shared platform for handling GitLab issues. Designed the plugin architecture and refined the product-specific logic contributed by teammates.
+          - Automated triage, code changes, builds and tests for one search engine product. Developers review the proposed changes and test results before opening a merge request.
+
+          **Retrieval and language model research · NLP Team · Apr 2024 – Dec 2025**
+
+          - **Retriever training** · Built training and evaluation pipelines for query-to-document and document-to-document retrieval. Implemented a data loader for in-batch negative sampling.
+          - **[Open-weight model](portfolio/#case-05)** · Trained a language model, evaluated it on Korean multiple-choice questions from KMMLU and deployed it.
+          - **LLM evaluation** · Identified failure modes that offline evaluations missed and built a regression suite to test for them automatically.
+          - **Draft generation** · Led research on document drafting with an LLM. Built training and evaluation datasets, developed preprocessing algorithms, fine-tuned the model and evaluated its output.
+          - **[Certification testing](portfolio/#case-06)** · Prepared models, evaluation code and environments for five certification tests and provided technical support during testing. Two tests covered legal search and three covered AI assistants.
+          - **Technical talks** · Gave 28 internal talks in 2025 on retrieval, long-form generation, agent memory and language model training.
+
+  - title: Projects
+    layout: list
+    content:
+      - layout: top
+        title: Evaluating legal search and AI assistants
+        caption: Wisenut · 2024 – 2025
+        description: |
+          - **Legal search** · Developed a case law search model and test scenarios in 2024. In 2025, wrote training and evaluation code for a model that retrieves both court decisions and statutes.
+          - **AI assistants** · Tested average search latency, document retrieval accuracy and answer selection accuracy separately to distinguish retrieval errors from answer selection errors.
+
+      - layout: top
+        title: Retriever training and automated RAG evaluation
+        sub_title: Co-developed two software modules registered by Wisenut
+        caption: "2024"
+        description: |
+          - **Retriever training v1.0** · Trained retrievers on query–document pairs and pairs of similar documents. Added a Dense Passage Retrieval (DPR) module and tests to the internal NLP framework.
+          - **RAG evaluation v1.0** · Categorized questions that led to incorrect answers. Automated data preprocessing and response validation for retrieval-augmented generation (RAG) models.
+
+      - layout: top
+        title: Patent data processing and classification
+        sub_title: Two-person contract R&D project
+        caption: 2021 – 2023
+        description: |
+          - **2021 · [PAT-BERT](https://www.wertcorp.com/kr/service/aiService) pretraining data** · Cut preprocessing time for about **3 TB** of patent text **from 70 hours to 4 hours** (66 hours saved, a 94.3% reduction). Reduced repeated list concatenation when splitting text into 512-token chunks. [Model overview in IPDaily](https://www.ipdaily.co.kr/?p=17551)
+          - **2022 · Training and inference** · Designed the system and built the entire backend for the client. Developed training and inference APIs with FastAPI, ran asynchronous jobs with Celery and Redis, and tracked training runs and models in MySQL.
+          - **2023 · Patent summarization** · Accelerated Korean and English patent downloads by querying Elasticsearch in batches of up to 1,000 document IDs. Preprocessed the XML and built Docker images for training on KiML.
+
+      - layout: top
+        title: GPU job scheduling for Kakao i Machine Learning
+        caption: Soongsil University research lab · 2023
+        link: https://github.com/tony9402/kiml-monitoring
+        link_text: GitHub · kiml-monitoring
+        description: |
+          Built a tool that submitted queued training and evaluation jobs as GPU quota became available on KiML. Our lab used it with a dashboard I built to monitor experiments and cancel pending jobs.
+
+      - layout: top
+        title: Baekjoon coding interview practice guide
+        link: https://github.com/tony9402/baekjoon
+        link_text: GitHub · baekjoon
+        description: |
+          Read **1,000+ problems** on Baekjoon Online Judge. Selected examples of common coding interview questions and organized them by algorithm.
+
+          Built a separate “Problem of the Day” module that recommends problems by difficulty. Soongsil University’s industry–academic cooperation foundation registered the software in October 2021.
+
+  - title: Open Source Contributions
+    layout: list
+    content:
+      - layout: top
+        title: Hugging Face Transformers
+        sub_title: Four merged pull requests
+        link: https://github.com/huggingface/transformers
+        link_text: GitHub · transformers
+        description: |
+          Corrected comments and docstrings describing the order of batch and sequence dimensions in BART, mBART and other models. Fixed a comment that reversed the direction of an output format conversion in FSMT.
+
+          [#24530](https://github.com/huggingface/transformers/pull/24530) · [#24559](https://github.com/huggingface/transformers/pull/24559) · [#24571](https://github.com/huggingface/transformers/pull/24571) · [#24582](https://github.com/huggingface/transformers/pull/24582)
+
+  - title: Selected Publications
+    layout: list
+    content:
+      - layout: top
+        title: Enhancing Real-time Search Performance with a Guidance-Driven Dual-Agent Framework
+        sub_title: HCLT 2025 · First author · Oral presentation
+        link: https://koreascience.kr/article/CFKO202533657641474.page
+        link_text: Paper
+        description: |
+          **Minsang Kim**, Chansol Park, Seungho Choi, Sihyun Park, Bongsu Kim
+
+          Built a planning agent and a memory agent that evaluates prior searches. On four datasets, question answering success rates were **2–7 percentage points** above the strongest baselines. [Experiment](portfolio/#case-07)
+
+      - layout: top
+        title: Enhancing Retriever with Hard Negative Sampling for Continual Learning
+        sub_title: HCLT 2024 · First author · Oral presentation
+        link: https://koreascience.kr/article/CFKO202404272002415.page
+        link_text: Paper
+        description: |
+          **Minsang Kim**, Seungho Choi, Sihyun Park, Chansol Park, Junho Wang, Jiyoon Kim, Bongsu Kim
+
+          Designed and implemented a weighted sampling method for hard negatives from the initial model and the model being trained. Compared with standard continued training, **Recall@5** improved by **1.50 percentage points** on general knowledge and **1.18 percentage points** on news. [Results](portfolio/#case-08)
+
+      - layout: top
+        title: "HanjaBridge: Resolving Semantic Ambiguity in Korean LLMs via Hanja-Augmented Pre-Training"
+        sub_title: AAAI 2026 · Five authors with equal contributions
+        link: https://doi.org/10.1609/aaai.v40i36.40294
+        link_text: Paper
+        description: |
+          Seungho Choi, Sihyun Park, **Minsang Kim**, Chansol Park, Bongsu Kim
+
+          Designed and ran supporting experiments, analyzed results, drafted the experiments section and edited the manuscript.
+
+      - layout: top
+        title: Robust DeepFake Detection Method based on Ensemble of ViT and CNN
+        sub_title: ACM SAC 2023 · Second author · Poster presentation in Tallinn, Estonia
+        link: https://dl.acm.org/doi/10.1145/3555776.3577769
+        link_text: Paper
+        description: |
+          Hyunsoo Ha, **Minsang Kim**, Songhun Han, Sangjun Lee
+
+          Ran the initial TrustNet training and ensemble experiments before the team introduced ViT. Edited and reviewed the paper and presented the poster.
+
+  - title: Patent Applications
+    layout: list
+    content:
+      - layout: top
+        title: Improving search and question answering with two agents
+        sub_title: Named inventor · Based on the HCLT 2025 research
+
+      - layout: top
+        title: Continual learning for knowledge retrievers using hard negative sampling
+        sub_title: Named inventor · Filed by Wisenut
+        caption: Filed Nov 26, 2024 · Published Jun 2, 2026
+        link: https://doi.org/10.8080/1020240171095
+        link_text: KR 10-2024-0171095
+
+      - layout: top
+        title: Dialogue state analysis for turn continuity and multiple intent detection
+        sub_title: Named inventor · Filed by Wisenut
+        caption: Filed Nov 26, 2024 · Published Jun 2, 2026
+        link: https://doi.org/10.8080/1020240171061
+        link_text: KR 10-2024-0171061
+
+      - layout: top
+        title: Automated sign language translation using motion recognition
+        caption: Filed Dec 2020
+
+  - title: Education
+    layout: list
+    content:
+      - layout: top
+        title: Soongsil University · Master’s in Software Convergence
+        caption: Sep 2021 – Aug 2023 · GPA 4.3/4.5
+        description: |
+          **Thesis** · [Efficient Classification Method of Extreme Multi-label Patents using Enhanced Feature Extraction](https://www.dbpia.co.kr/journal/detail?nodeId=T16784793)
+
+          Built separate feature extractors for patent abstracts and independent claims, plus a module to combine them. Evaluated each module and compared the full model with baselines on four datasets.
+
+      - layout: top
+        title: Soongsil University · Bachelor’s in Electronic Engineering
+        sub_title: Double major in Computer Science and Engineering
+        caption: Mar 2017 – Aug 2021 · GPA 3.49/4.5
+        description: |
+          **Capstone** · TrustNet deepfake detection service
+
+  - title: Activities
+    layout: list
+    content:
+      - layout: top
+        title: Algorithm problem writing and technical review
+        description: |
+          - Wrote or reviewed **approximately 1,200 algorithm problems**.
+          - Technical reviewer for [*Practical Guide to Coding Tests*](https://product.kyobobook.co.kr/detail/S000220340520), published in Korean by [Youngjin.com](https://shop.youngjin.com/goods/view?no=1334) on June 26, 2026.
+          - Beta reader for [*Data Structures and Algorithms with Java!*](https://github.com/bjpublic/javarithms) (Korean).
+
+      - layout: top
+        title: Algorithm mentoring and teaching
+        description: |
+          - **[SUSC](https://www.susc.kr) · Six seasons between summer 2023 and summer 2026** · Selected weekly practice problems and facilitated presentations. Helped participants compare time complexity, improve code and debug their solutions.
+          - **Mogaesup · Jun – Jul 2025** · Taught Fenwick trees, sweep line algorithms and applications of tree diameter.
+          - **GDSC Code Bridge · Nov 2022** · Gave a talk on [preparing for coding tests](https://gdsc-donga.github.io/codebridge#schedule-section:~:text=%EA%B8%B0%EC%97%85%20%EC%BD%94%EB%94%A9%ED%85%8C%EC%8A%A4%ED%8A%B8%20%EA%B7%B9%EB%B3%B5%ED%95%98%EA%B8%B0).
+
+      - layout: top
+        title: Software Maestro · 11th cohort · TrustNet
+        caption: Jun – Dec 2020
+        link: "https://swmaestro.ai/seoul/singl/projectIntc/list.do?menuNo=200013#:~:text=TrustNet"
+        link_text: Project and team
+        description: |
+          Preprocessed video and trained three existing models for deepfake detection. Tested CutMix augmentation and served models with Triton for a Flask web demo.
+
+      - layout: top
+        title: Samsung Bixby Crew
+        caption: 2019 – 2020
+        description: |
+          Co-developed four Bixby capsules, including BusTaja, DDGaja, [Mask Saja](https://community.samsung.com/kr/conversations/bixby/%EB%B9%85%EC%8A%A4%EB%B9%84-%EC%BA%A1%EC%8A%90-%EB%B9%85%EC%8A%A4%EB%B9%84%EC%99%80-%ED%95%A8%EA%BB%98-%EC%BD%94%EB%A1%9C%EB%82%9819-%EA%B7%B9%EB%B3%B5%ED%95%B4%EC%9A%94/r1_4381298) and LoL Haja. Built Python servers and integrated public transit and pharmacy APIs.
+
+  - title: Awards and Honors
+    layout: text
+    content: |
+      - **HCLT 2024 Outstanding Paper Award** · Co-author of the [FiD paper on passage selection and answer generation](https://koreascience.kr/article/CFKO202404272002094.page). Reviewed the research idea and manuscript. [Press coverage](https://www.seoul.co.kr/news/economy/2024/11/19/20241119500079)
+      - **ICPC Asia Seoul Regional** · 35th in 2021 and 16th in 2019
+      - **Youth Startup Idea Competition** · Special Prize for a deepfake detection service (2020)
+      - **Bixby Capsule Challenge** · 4th place and Bronze for [DDGaja](https://github.com/BixbyCrew/Bixby_Capsule_DDGaja#award) in Season 2. [BusTaja](https://github.com/BixbyCrew/Bixby_Capsule_BusTaja#award) placed 7th in Season 1 and earned an honorable mention and special recognition from the judges (2019).
+      - **Soongsil University IT Future Talent Scholarship** · Received the award in consecutive semesters, [fall 2019](https://sw.ssu.ac.kr/bbs/board.php?bo_table=notice&wr_id=954) and [spring 2020](https://sw.ssu.ac.kr/bbs/board.php?bo_table=notice&wr_id=1047).
+
+      #### Additional awards and competition results
+
+      - **2019 and 2021** · Placed 2nd among Soongsil University teams in both ICPC Korea preliminaries
+      - **2020** · 3rd overall, Soongsil University College of IT Algorithm Contest
+      - **2020** · Silver, Soongsil University Capstone Competition, for the Supago sign language translation app
+      - **2020** · 3rd place and Encouragement Award, Bixby Hackathon, for Flex Haja
+      - **2020** · Prize winner, Brandi Code Name B
+      - **2019** · Bronze, Soongsil University College of IT Software Contest, for BusTaja
+      - **2019** · Encouragement Award, Soongsil University Capstone Competition, for a rehabilitation exercise mirror
+      - **2019** · 9th overall and fourth-tier prize, Soongsil University SCON Algorithm Contest
+      - **2019** · 7th overall, SCCC Hello! Spring Contest
+      - **2018** · 3rd place and Silver, Intelligent SoC Robot War, Taekwondo Robot division
+      - **2017** · Excellence Award, Soongsil University Capstone Competition

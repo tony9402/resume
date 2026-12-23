@@ -1,3 +1,11 @@
+{%- assign cv = site -%}
+{%- assign home_path = '/' -%}
+{%- if page.lang == 'en' -%}
+  {%- assign cv = site.data.resume_en -%}
+  {%- assign home_path = '/en/' -%}
+  {%- assign pdf_suffix = '-en' -%}
+{%- endif -%}
+{%- assign portfolio_path = home_path | append: 'portfolio/' -%}
 <!DOCTYPE html>
 <html lang="{{ page.lang | default: site.lang | default: 'en' }}">
 
@@ -17,7 +25,7 @@
       {%- include about.html -%}
 
       {%- if site.version == 2 -%}
-        {% for section in site.content %}
+        {% for section in cv.content %}
           <div class="container {{ section.layout }}-container">
             <h3 id="{{ section.title | slugify }}">{{ section.title }}</h3>
             {%- include {{ section.layout | prepend: "section-" | append: ".html" }} content=section.content %}

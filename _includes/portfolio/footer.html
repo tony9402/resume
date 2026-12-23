@@ -1,13 +1,13 @@
 {% assign number = include.index | plus: 1 | prepend: '0' | slice: -2, 2 %}
 <footer class="foot">
-  <span>KIM MINSANG &nbsp; / &nbsp; {{ number }} &nbsp;–&nbsp; {{ total_pages }}</span>
+  <span>{{ display_name }} &nbsp; / &nbsp; {{ number }} &nbsp;–&nbsp; {{ total_pages }}</span>
   <span class="printonly">SEARCH &amp; AI &nbsp; · &nbsp; WISENUT</span>
   <div class="jump">
     {% if include.index == 0 %}
-      <a href="#case-01">첫 사례 읽기 ↓</a>
+      <a href="#case-01">{{ ui.first }} ↓</a>
     {% else %}
-      <a href="#overview">목차 ↑</a>
-      {% if include.index < projects.size %}<a href="#case-{{ number }}">다음 사례 ↓</a>{% endif %}
+      <a href="#overview">{{ ui.contents }} ↑</a>
+      {% if include.index < projects.size %}<a href="#case-{{ number }}">{{ ui.next }} ↓</a>{% endif %}
     {% endif %}
   </div>
 </footer>

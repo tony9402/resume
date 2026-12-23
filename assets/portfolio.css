@@ -688,3 +688,52 @@ td.barcell { width: 24%; padding: 6px 7px; }
   .index .year { font-size: 8pt; }
   .record dt { font-size: 9.5pt; }
 }
+
+html[lang="en"] body {
+  font-family: "Helvetica Neue", Arial, sans-serif;
+  letter-spacing: -.008em;
+  word-break: normal;
+}
+html[lang="en"] .outcome { grid-template-columns: auto 1fr; }
+html[lang="en"] .record>div { justify-content: flex-end; }
+html[lang="en"] .small { white-space: nowrap; }
+html[lang="en"] .chartA td.best { white-space: nowrap; }
+html[lang="en"] .hero h1 { font-size: clamp(35px, 5.4vw, 62px); }
+@media screen and (max-width: 830px) {
+  .bar strong, .bar .dot { display: none; }
+  .bar>div { padding: 0 14px; }
+  .bar nav { gap: 10px; }
+}
+@media screen and (max-width: 610px) {
+  .bar>div {
+    display: grid;
+    grid-template-columns: auto 1fr calc(50% - 6px);
+    padding: 9px 12px;
+    gap: 7px 12px;
+  }
+  .bar nav { display: contents; }
+  .bar nav>a:first-of-type { grid-area: 1 / 2; justify-self: start; }
+  .bar .language-switch { grid-area: 1 / 3; justify-self: end; }
+  .bar .language-switch summary { padding: 5px 10px; }
+  .bar .language-switch svg { display: block; }
+  .bar .portfolio-download { grid-column: 1 / 3; }
+  .bar .action, .bar .combined-download { justify-content: center; }
+  .sheet { scroll-margin-top: 100px; }
+  html[lang="en"] .hero h1 { font-size: clamp(26px, 7.5vw, 41px); }
+  html[lang="en"] .matrix .legend { font-size: .67em; gap: 5px; }
+  html[lang="en"] .matrix .track span { white-space: normal; }
+  html[lang="en"] .foot { flex-wrap: wrap; }
+  html[lang="en"] .runbook li { grid-template-columns: 22px 1fr; }
+  html[lang="en"] .runbook li span { grid-column: 2; }
+}
+@media print {
+  html[lang="en"] body { font-size: 11pt; line-height: 1.48; }
+  html[lang="en"] .hero h1 { font-size: 34pt; }
+  html[lang="en"] .index b { font-size: 1em; }
+  html[lang="en"] .index a { padding: 3mm 0; }
+  html[lang="en"] .part { padding: 3mm 0; gap: 5mm; }
+  html[lang="en"] .part p { line-height: 1.48; }
+  html[lang="en"] .role { line-height: 1.4; }
+  html[lang="en"] figure { margin: 5mm 0; }
+  html[lang="en"] .source { line-height: 1.42; }
+}

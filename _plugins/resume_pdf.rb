@@ -3,8 +3,11 @@
 module ResumePDF
   OUTPUTS = %w[
     output/pdf/minsang-kim-resume.pdf
+    output/pdf/minsang-kim-resume-en.pdf
     output/pdf/minsang-kim-portfolio.pdf
+    output/pdf/minsang-kim-portfolio-en.pdf
     output/pdf/minsang-kim-combined.pdf
+    output/pdf/minsang-kim-combined-en.pdf
   ].freeze
 
   # jekyll-watch 2.2 excludes _config.yml, which holds the resume itself.
@@ -45,7 +48,9 @@ module ResumePDF
     fields.concat((site.config.keys | config.keys).grep(/_username\z/))
     fields.each { |key| site.config[key] = config[key] }
     site.regenerator.force(site.in_source_dir("index.md"))
+    site.regenerator.force(site.in_source_dir("en", "index.md"))
     site.regenerator.force(site.in_source_dir("portfolio", "index.html"))
+    site.regenerator.force(site.in_source_dir("en", "portfolio", "index.html"))
   end
 
   Jekyll::Hooks.register :site, :post_write do |site|

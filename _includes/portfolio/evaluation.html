@@ -1,10 +1,10 @@
 <table class="tests">
   <thead>
-    <tr><th scope="col">연도</th><th scope="col">대상</th><th scope="col">평가 항목</th><th scope="col">시험</th></tr>
+    <tr><th scope="col">{{ fig.columns[0] }}</th><th scope="col">{{ fig.columns[1] }}</th><th scope="col">{{ fig.columns[2] }}</th><th scope="col">{{ fig.columns[3] }}</th></tr>
   </thead>
   <tbody>
-    <tr><td class="mono">2024</td><th scope="row">판례 검색</th><td>판례 검색 시나리오</td><td class="best">1건</td></tr>
-    <tr><td class="mono">2025</td><th scope="row">AI 어시스턴트</th><td>검색 평균 응답시간<br>답변 선택 정확성<br>문서 검색 정확성</td><td class="best">3건</td></tr>
-    <tr><td class="mono">2025</td><th scope="row">법률 검색</th><td>판례·법령 검색 성능</td><td class="best">1건</td></tr>
+    <tr><td class="mono">2024</td><th scope="row">{{ fig.subjects[0] }}</th><td>{{ fig.metrics[0] }}</td><td class="best">1{{ fig.unit }}</td></tr>
+    <tr><td class="mono">2025</td><th scope="row">{{ fig.subjects[1] }}</th><td>{{ fig.metrics[1] | join: "<br>" }}</td><td class="best">3{{ fig.unit }}</td></tr>
+    <tr><td class="mono">2025</td><th scope="row">{{ fig.subjects[2] }}</th><td>{{ fig.metrics[2] }}</td><td class="best">1{{ fig.unit }}</td></tr>
   </tbody>
 </table>

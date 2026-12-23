@@ -1,6 +1,10 @@
-<a class="combined-download" href="{{ '/output/pdf/minsang-kim-combined.pdf' | relative_url }}"
-   download="{{ site.name | escape }}-이력서-포트폴리오.pdf" type="application/pdf"
-   aria-label="이력서와 포트폴리오 통합 PDF 다운로드" title="이력서와 포트폴리오를 한 파일로 다운로드">
+<a class="combined-download" href="{{ '/output/pdf/minsang-kim-combined' | append: pdf_suffix | append: '.pdf' | relative_url }}"
+   {% if page.lang == 'en' %}
+   download="Minsang-Kim-CV-and-Portfolio.pdf" aria-label="Download CV and portfolio as one PDF" title="Download CV and portfolio as one PDF"
+   {% else %}
+   download="{{ site.name | escape }}-이력서-포트폴리오.pdf"
+   aria-label="이력서와 포트폴리오 통합 PDF 다운로드" title="이력서와 포트폴리오를 한 파일로 다운로드"
+   {% endif %}type="application/pdf">
   {% include download-icon.html %}
-  통합 PDF
+  {% if page.lang == 'en' %}Combined PDF{% else %}통합 PDF{% endif %}
 </a>

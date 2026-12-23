@@ -20,8 +20,13 @@ function chooseK(k) {
 
   const total = rows.reduce((sum, row) => sum + row.length, 0);
   const leaders = Array.from(top, ([key, score]) => key + ' ' + score);
-  document.querySelector('#transmit').textContent = `전송 후보 ${total}건 → ${candidates.length}건`;
-  document.querySelector('#leaders').textContent = `중복 제거 후 상위 ${k}건 · ${leaders.join(', ')}`;
+  const english = document.documentElement.lang === 'en';
+  document.querySelector('#transmit').textContent = english
+    ? `Candidates sent ${total} → ${candidates.length}`
+    : `전송 후보 ${total}건 → ${candidates.length}건`;
+  document.querySelector('#leaders').textContent = english
+    ? `Top ${k} after deduplication · ${leaders.join(', ')}`
+    : `중복 제거 후 상위 ${k}건 · ${leaders.join(', ')}`;
   document.querySelector('#print-k').textContent = 'K = ' + k;
   controls.forEach(button => button.setAttribute('aria-pressed', Number(button.value) === k));
 }
