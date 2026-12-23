@@ -79,25 +79,44 @@ def print_versions(page, print_pdf, selector, target_path, public_url):
             or shared_target.hostname in (None, "localhost", "127.0.0.1", "::1", "resume.test")):
         raise RuntimeError(f"Expected a public URL for {target_path}, got {shared_href}")
 
-    download = print_pdf(page)
+    # Relative case links must follow the cover link, never the renderer's test host.
+    cases = page.locator('a[href*="portfolio/#case-"]')
+
+    def render_copy(base_url):
+        link.evaluate("(a, href) => a.href = href", base_url)
+        cases.evaluate_all("(links, base) => links.forEach(a => a.href = base + a.hash)", base_url)
+        return print_pdf(page)
+
+    download = render_copy(href)
     shared = download
     if shared_href != href:
-        link.evaluate("(a, href) => a.href = href", shared_href)
-        shared = print_pdf(page)
+        shared = render_copy(shared_href)
     return PdfCopies(download, shared), shared_href
 
 
-def link_section(source, href, destination):
-    """Turn the existing web link into an offline jump, keeping its clickable area."""
+def link_section(source, href, destination, cases=None):
+    """Keep the cover and case links clickable without a network connection."""
     from pypdf.generic import ArrayObject, NameObject
 
+    found = False
     for ref in source.get("/Annots", []):
         link = ref.get_object()
-        if "/A" in link and link["/A"].get("/URI") == href:
-            del link["/A"]
-            link[NameObject("/Dest")] = ArrayObject([destination.indirect_reference, NameObject("/Fit")])
-            return
-    raise RuntimeError(f"Missing PDF link to {href}")
+        if "/A" not in link:
+            continue
+        uri = link["/A"].get("/URI", "")
+        if uri == href:
+            target = ArrayObject([destination.indirect_reference, NameObject("/Fit")])
+            found = True
+        elif cases is not None and uri.startswith(href + "#case-"):
+            key = "/" + urlsplit(uri).fragment
+            if key not in cases:
+                raise RuntimeError(f"Missing portfolio case for {uri}")
+            target = cases[key].dest_array
+        else:
+            continue
+        del link["/A"]
+        link[NameObject("/Dest")] = target
+    return found
 
 
 def combine(resume, portfolio, resume_url, portfolio_url, author):
@@ -108,8 +127,13 @@ def combine(resume, portfolio, resume_url, portfolio_url, author):
     writer.append(PdfReader(BytesIO(resume)), outline_item="이력서")
     cover = len(writer.pages)
     writer.append(PdfReader(BytesIO(portfolio)), outline_item="포트폴리오")
-    link_section(writer.pages[0], portfolio_url, writer.pages[cover])
-    link_section(writer.pages[cover], resume_url, writer.pages[0])
+    cases = writer.named_destinations
+    for i in range(cover):
+        found = link_section(writer.pages[i], portfolio_url, writer.pages[cover], cases)
+        if i == 0 and not found:
+            raise RuntimeError(f"Missing PDF link to {portfolio_url}")
+    if not link_section(writer.pages[cover], resume_url, writer.pages[0]):
+        raise RuntimeError(f"Missing PDF link to {resume_url}")
     writer.add_metadata({"/Title": f"{author} | 이력서 및 포트폴리오", "/Author": author})
     output = BytesIO()
     writer.write(output)

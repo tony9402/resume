@@ -63,6 +63,21 @@ ul.icons .resume-actions a.portfolio-link {
   p, ul { text-align: left; }
   ul { padding-left: 1.4em; }
   li + li { margin-top: 0.35em; }
+  a[href^="portfolio/#case-"] {
+    color: #00695d;
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: .2em;
+    text-decoration-color: #85b7ac;
+  }
+  .layout .details {
+    display: block;
+    > p:not(.aditional-links), > .link { display: inline; }
+    > p + p:not(.aditional-links)::before, > p + .link::before {
+      content: " · ";
+      color: #829993;
+    }
+  }
   .text-container h4 {
     margin: 1em 0 .45em;
     font-weight: 500;
@@ -71,19 +86,59 @@ ul.icons .resume-actions a.portfolio-link {
 }
 
 @media screen {
-  .profile-img { width: 150px; height: 150px; }
-  .layout .details { margin-bottom: 0.7rem; }
-  .layout .details .link { font-style: normal; font-weight: 400; color: #366ba8; }
+  body { color: #193438; }
+  .container { max-width: 1040px; }
+  .header-container { margin-top: 3rem; }
+  .header-left h1 { font-weight: 700; letter-spacing: -.04em; }
+  .header-left h2 { font-weight: 400; margin-top: .6rem; }
+  .profile-img { width: 132px; height: 132px; margin-bottom: 0; }
+  .page-content {
+    line-height: 1.65;
+    .container { margin-top: 3.6rem; }
+    h3 {
+      text-align: left;
+      font-size: 2.5rem;
+      font-weight: 600;
+      letter-spacing: -.02em;
+      border-bottom: 2px solid #176b62;
+      margin-bottom: 1.8rem;
+    }
+    h4 { font-size: 2.1rem; line-height: 1.4; }
+    .layout { margin-top: 0; }
+    .layout + .layout { margin-top: 2rem; }
+    .layout .details {
+      text-align: left !important;
+      margin-bottom: .6rem;
+      > p, > .link { color: #47615f; font-weight: 400; font-size: 1.5rem; }
+      .link { font-style: normal; color: #23609b; }
+      .aditional-links { margin-bottom: 0; }
+    }
+    .content > ul + p { margin-top: 1.5rem; }
+    a:focus-visible { outline: 2px solid currentColor; outline-offset: .2em; }
+  }
+  .dark .page-content .layout .details > p { color: #c0d1ce; }
   .dark .page-content a { color: #91bdf1; }
-  .text-container h3 { margin-bottom: 2rem; }
+  .dark .page-content .layout .details .link { color: #91bdf1; }
+}
+
+@media screen and (min-width: 768px) {
+  .header-container .row, .intro-container .row {
+    display: flex;
+    align-items: center;
+  }
+  .header-left { flex: 1; margin-top: 0; }
+  .header-right { width: auto; }
+  .header-right .icons { padding: 0; margin-bottom: .8rem; }
+  .intro-container .no-print { width: 178px; }
+  .intro-container .col-print-12 { flex: 1; }
+  .intro-container p:last-child { margin-bottom: 0; }
 }
 
 @media screen and (max-width: 767px) {
   .header-container { margin-top: 2rem; }
-  .profile-img { width: 110px; height: 110px; }
-  .page-content h3 { font-size: 2.4rem; margin-bottom: 1.8rem; }
-  .page-content h4 { font-size: 2rem; }
-  .page-content .layout { margin-top: 1.8rem; }
+  .profile-img { width: 105px; height: 105px; margin-bottom: 1.6rem; }
+  .page-content h3 { font-size: 2.2rem; margin-bottom: 1.4rem; }
+  .page-content h4 { font-size: 1.9rem; }
 }
 
 @media screen and (min-width: 768px) and (max-width: 991px) {
@@ -100,6 +155,13 @@ ul.icons .resume-actions a.portfolio-link {
 }
 
 @media print {
+  .header-container .row { display: flex; align-items: center; }
+  .header-container .row::before, .header-container .row::after { display: none; }
+  .page-content .row > div { float: none; }
+  .page-content .content:empty { display: none; }
+  .page-content .layout .details .link { font-weight: 400; font-style: normal; }
+  .page-content .layout .details .aditional-links { display: none; }
+  .page-content .content > ul + p { margin-top: 7pt; }
   .resume-profiles { display: block; }
   .resume-profiles a + a { margin-left: 8pt; }
   .resume-profiles a, .page-content a {
@@ -119,9 +181,11 @@ ul.icons .resume-actions a.portfolio-link {
   h1 { font-size: 21pt; }
   h2 { font-size: 12pt; }
   .page-content h3 {
+    // Paint headings in the same order as the positioned Bootstrap columns.
+    position: relative;
     text-align: left;
-    color: #244561 !important;
-    border-bottom: 1pt solid #8ea6b9;
+    color: #12574e !important;
+    border-bottom: 1pt solid #82aaa1;
     font-size: 15pt;
     font-weight: 500;
     padding-bottom: 3pt;
@@ -131,7 +195,7 @@ ul.icons .resume-actions a.portfolio-link {
   .page-content h4 { font-size: 12pt; text-wrap: balance; }
   p, ul, .layout .details p, .layout .details .link, .header-right p {
     font-size: 10pt;
-    line-height: 1.48;
+    line-height: 1.43;
   }
   .page-content p, .page-content ul { margin-bottom: 3pt; }
   .page-content .list-container, .page-content .text-container { break-inside: avoid; }
@@ -140,6 +204,11 @@ ul.icons .resume-actions a.portfolio-link {
     margin-top: 9pt;
     break-inside: avoid;
   }
+  #selected-publications ~ .layout, #patent-applications ~ .layout, #education ~ .layout {
+    margin-top: 6pt;
+  }
+  #selected-publications ~ .layout .content p:first-child { margin-bottom: 1pt; }
+  #patent-applications ~ .layout .details { margin-bottom: 1pt; }
   .layout .details { margin-bottom: 3pt; }
   .layout .details, .layout .content { float: none; display: block; }
   .footer-container { display: none; }
